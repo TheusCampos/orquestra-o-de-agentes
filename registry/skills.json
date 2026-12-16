@@ -334,5 +334,13 @@
     "description": "Definir e verificar CI, promoção, observabilidade e recuperação.",
     "origin": "local",
     "version": "0.7.0"
+  },
+  {
+    "id": "global-orchestrator-install",
+    "name": "global-orchestrator-install",
+    "path": "skills/core/global-orchestrator-install",
+    "description": "Instalar ou atualizar a biblioteca do orquestrador em um projeto, preservando o perfil e as configurações existentes.",
+    "origin": "local",
+    "version": "0.8.0"
   }
 ]

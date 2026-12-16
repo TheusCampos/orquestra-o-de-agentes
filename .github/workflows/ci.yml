@@ -40,14 +40,38 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
+  package:
+    name: Installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Build and install the package
+        run: python -m pip install .
+      - name: Verify the installed CLI and bundled library
+        run: |
+          orquestrador validate
+          orquestrador install .work/package-smoke
+          python .work/package-smoke/.agent-library/run_agentlib.py memory Read --project-path .work/package-smoke
+
   required:
     name: CI Required
-    needs: validate
+    needs: [validate, package]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require every Python job to pass
+      - name: Require validation and installation jobs to pass
         env:
           VALIDATE_RESULT: ${{ needs.validate.result }}
-        run: test "$VALIDATE_RESULT" = success
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        run: test "$VALIDATE_RESULT" = success && test "$PACKAGE_RESULT" = success

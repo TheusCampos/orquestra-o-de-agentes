@@ -1,8 +1,22 @@
-# Biblioteca global de agentes — 0.7.0
+# Biblioteca global de agentes — 0.8.0
 Base reutilizável para desenvolver sistemas e sites com Codex e Gemini CLI. Agentes e skills em português, sem stack obrigatória.
 A fonte central fica nesta pasta; cada projeto recebe uma instalação por perfil.
 
-## Começar
+## Instalar pelo terminal
+
+Com [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado, execute na raiz do projeto:
+
+```sh
+uvx --from git+https://github.com/TheusCampos/orquestra-o-de-agentes.git@main orquestrador install .
+```
+
+O comando baixa a biblioteca e instala o perfil `office` completo em um projeto novo. Em uma instalação existente, conserva o perfil registrado e atualiza os arquivos gerenciados. Substitua `.` por outro caminho para escolher o destino ou passe `--profile` para selecionar um perfil na primeira instalação. Para reproduzir a mesma versão, use um SHA no lugar de `main`.
+
+Se quiser manter o executável no terminal, instale com `uv tool install git+https://github.com/TheusCampos/orquestra-o-de-agentes.git@main` e use `orquestrador install .` em cada projeto. A skill `global-orchestrator-install` aciona o mesmo fluxo em sessões que a carregarem.
+
+O pacote inclui os agentes, skills, regras, perfis, workflows e comandos de memória e tarefas da biblioteca. Codex e Gemini CLI recebem as respectivas definições nativas. Em outros clientes, use `AGENTS.md` e as skills conforme os formatos que o cliente suportar. Colaboração, pesquisa, modelos e conectores dependem da sessão e das permissões disponíveis. As automações de GitHub do próprio repositório da biblioteca ficam no repositório fonte.
+
+## Começar a partir do código fonte
 Na raiz da biblioteca, use Python 3.9+:
 ```powershell
 python -m agentlib validate
