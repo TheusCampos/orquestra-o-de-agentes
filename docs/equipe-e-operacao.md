@@ -1,6 +1,6 @@
 # Desenvolvimento em equipe e operação
 
-O maestro (`Atlas` / `global-orchestrator`) usa Git Collaboration (`Linus`) para coordenar branches, integração e PRs em equipe. Python Specialist (`Serpente`) e TypeScript Specialist (`Índice`) entram quando o risco está na linguagem ou no ecossistema. O especialista de domínio continua responsável pelo contrato de produto, UI ou API. Quando dois papéis convergem sobre os mesmos arquivos, o maestro designa um escritor.
+O maestro (`Atlas` / `global-orchestrator`) usa Git Collaboration (`Linus`) para coordenar integração, commits e PRs em equipe, mantendo o trabalho na branch atual por padrão e criando novas branches apenas quando solicitado ou autorizado pelo usuário (inclusive quando uma proteção de branch bloquear push direto). Python Specialist (`Serpente`) e TypeScript Specialist (`Índice`) entram quando o risco está na linguagem ou no ecossistema. O especialista de domínio continua responsável pelo contrato de produto, UI ou API. Quando dois papéis convergem sobre os mesmos arquivos, o maestro designa um escritor.
 
 Para preservar a cronologia do projeto, peça ao agente Git para acompanhar a entrega desde a issue, seguindo `rules/execution/git-team.md`. Cada commit registra uma mudança coerente e pode referenciar a issue com `Refs #42`. O PR registra os checks e pode encerrar a issue ao integrar a solução completa na branch padrão, usando `Closes #42`. A issue também pode ser encerrada diretamente quando o trabalho estiver validado no destino acordado ou houver uma decisão de cancelamento ou duplicidade.
 

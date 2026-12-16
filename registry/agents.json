@@ -291,7 +291,7 @@
     "model": "gpt-6.2-sol",
     "modelReasoningEffort": "medium",
     "path": "agents/git-collaboration.md",
-    "description": "Gerenciar a cronologia da entrega com issues, commits claros e pull requests. Coordenar branches, conflitos e integração em equipe.",
+    "description": "Gerenciar a cronologia da entrega com issues, commits claros e pull requests. Coordenar integração em equipe mantendo a branch atual por padrão e criando novas branches somente quando solicitado ou autorizado.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-git-team-workflow"
