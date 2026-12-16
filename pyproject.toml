@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orquestrador-de-agentes"
+description = "Instalador da biblioteca de agentes e skills para projetos Codex e Gemini CLI"
+readme = "README.md"
+requires-python = ">=3.9"
+dynamic = ["version"]
+
+[project.scripts]
+orquestrador = "agentlib.__main__:main"
+
+[tool.setuptools]
+packages = ["agentlib", "agentlib_assets"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+agentlib_assets = "."
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.setuptools.package-data]
+agentlib_assets = [
+    "VERSION",
+    "adapters/codex/templates/config.toml",
+    "adapters/gemini/README.md",
+    "agents/*.md",
+    "profiles/*.json",
+    "registry/*.json",
+    "rules/**/*.md",
+    "scripts/common.ps1",
+    "scripts/memory.ps1",
+    "skills/**/*.md",
+    "templates/*.md",
+    "workflows/*.md",
+]

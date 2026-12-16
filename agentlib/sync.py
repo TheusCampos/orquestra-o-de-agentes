@@ -28,7 +28,7 @@ def _add_source(desired: Dict[str, str], relative: str) -> None:
     if path.is_file():
         desired[f".agent-library/{relative}"] = read_text(path)
 
-def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> Tuple[int, str]:
+def _sync_project_unlocked(project_path: str, profile_name: Optional[str]) -> Tuple[int, str]:
     """Sincroniza um projeto com o perfil escolhido da biblioteca.
     
     Retorna uma tupla (numero_arquivos_alterados, mensagem).
@@ -39,15 +39,6 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
     if target.is_file():
         raise AgentLibError("Destino e um arquivo.")
 
-    profile_data = load_profile(profile_name)
-    all_agents = load_catalog("agents")
-    all_skills = load_catalog("skills")
-    all_rules = load_catalog("rules")
-
-    agents = select(all_agents, profile_data.get("agents", []))
-    skills = select(all_skills, profile_data.get("skills", []))
-    rules = select(all_rules, list(profile_data.get("rules", [])) + list(profile_data.get("conditionalRules", [])))
-
     manifest_path = resolve_child(target, ".agent-library/manifest.json")
     assert_no_links(manifest_path)
     
@@ -57,6 +48,10 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
         previous = read_json(manifest_path)
         if previous.get("schemaVersion") != 1:
             raise AgentLibError("Manifesto incompativel.")
+        if profile_name is None:
+            profile_name = previous.get("profile")
+            if not isinstance(profile_name, str) or not profile_name:
+                raise AgentLibError("Manifesto sem perfil valido.")
         if previous.get("profile") != profile_name:
             raise AgentLibError("Troca de perfil exige instalacao em destino novo nesta versao.")
         for entry in previous.get("files", []):
@@ -65,6 +60,13 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
             if rel_path in old_hashes:
                 raise AgentLibError("Manifesto contem caminhos duplicados.")
             old_hashes[rel_path] = entry.get("hash")
+
+    if profile_name is None:
+        profile_name = "office"
+    profile_data = load_profile(profile_name)
+    agents = select(load_catalog("agents"), profile_data.get("agents", []))
+    skills = select(load_catalog("skills"), profile_data.get("skills", []))
+    rules = select(load_catalog("rules"), profile_data.get("rules", []) + profile_data.get("conditionalRules", []))
 
     desired: Dict[str, str] = {}
     
@@ -79,8 +81,8 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
             
     # Copiar todos os módulos-fonte; uma lista fixa ficaria desatualizada quando
     # um mecanismo novo (por exemplo, tasks.py) fosse adicionado.
-    for module in sorted((LIBRARY_ROOT / "agentlib").glob("*.py")):
-        _add_source(desired, module.relative_to(LIBRARY_ROOT).as_posix())
+    for module in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        desired[f".agent-library/agentlib/{module.name}"] = read_text(module)
 
     for agent in agents:
         agent_path = agent.get("path", "")
@@ -336,12 +338,13 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
     return len(changed), f"Sincronizado: {target}; perfil={profile_name}; arquivos alterados={len(changed)}.\nAbra nova sessao no projeto para conferir descoberta. Configuracao preexistente foi preservada."
 
 
-def sync_project(project_path: str, profile_name: str = "general") -> Tuple[int, str]:
-    """Serializa instalações/sincronizações concorrentes no mesmo destino."""
+def sync_project(project_path: str, profile_name: Optional[str] = "general") -> Tuple[int, str]:
+    """Instala um perfil. None preserva o perfil existente ou instala office."""
     target = Path(project_path).resolve()
     if target.is_file():
         raise AgentLibError("Destino e um arquivo.")
     lock_path = resolve_child(target, ".agent-library/.sync.lock")
+    assert_no_links(lock_path)
     with FileLock(lock_path, stale_after=600.0, wait=10.0, purpose="sincronizacao"):
         return _sync_project_unlocked(project_path, profile_name)
 

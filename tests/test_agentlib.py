@@ -6,7 +6,7 @@ import sqlite3
 import subprocess
 import sys
 
-from agentlib.catalog import validate
+from agentlib.catalog import load_catalog, load_profile, validate
 from agentlib.core import AgentLibError
 from agentlib.memory import query_memory_sqlite, read_history, read_memory, record_memory
 from agentlib.sync import sync_project
@@ -19,7 +19,23 @@ from agentlib.tasks import (
 class CatalogTests(unittest.TestCase):
     def test_library_catalog_is_consistent(self):
         self.assertIn("18 agentes", validate())
-        self.assertIn("42 skills", validate())
+        self.assertIn("43 skills", validate())
+
+    def test_office_contains_all_registered_agents_and_skills(self):
+        office = load_profile("office")
+        for kind in ("agents", "skills"):
+            self.assertEqual({entry["id"] for entry in load_catalog(kind)}, set(office[kind]))
+
+    def test_install_uses_office_for_new_projects_and_keeps_existing_profile(self):
+        launcher = Path(__file__).resolve().parents[1] / "run_agentlib.py"
+        for profile in (None, "general"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as project:
+                if profile:
+                    sync_project(project, profile)
+                subprocess.run([sys.executable, "-B", str(launcher), "install"],
+                               cwd=project, check=True, capture_output=True)
+                manifest = Path(project) / ".agent-library" / "manifest.json"
+                self.assertEqual(profile or "office", json.loads(manifest.read_text("utf-8"))["profile"])
 
     def test_office_profile_syncs_all_named_agents(self):
         with tempfile.TemporaryDirectory() as project:

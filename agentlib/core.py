@@ -16,8 +16,11 @@ import uuid
 from pathlib import Path
 from typing import Optional, Union
 
-# Raiz da biblioteca: na fonte e a pasta do repositorio; num projeto instalado e .agent-library/.
+# Na distribuição Python os catálogos ficam ao lado do pacote executável.
+# No repositório e na cópia sincronizada, os recursos ficam no diretório pai.
 LIBRARY_ROOT = Path(__file__).resolve().parent.parent
+if (LIBRARY_ROOT / "agentlib_assets" / "VERSION").is_file() and not (LIBRARY_ROOT / "profiles").is_dir():
+    LIBRARY_ROOT = LIBRARY_ROOT / "agentlib_assets"
 NL = "\n"
 _REPARSE_MOUNT_POINT = getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003)
 _REPARSE_SYMLINK = getattr(stat, "IO_REPARSE_TAG_SYMLINK", 0xA000000C)

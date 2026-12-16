@@ -20,12 +20,15 @@ def _print(value) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="python -m agentlib", description="Biblioteca de orquestração de agentes")
+    parser = argparse.ArgumentParser(prog="orquestrador", description="Biblioteca de orquestração de agentes")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate", help="validar catálogo, perfis e skills")
     sync = commands.add_parser("sync", help="instalar ou sincronizar um perfil em um projeto")
     sync.add_argument("project_path")
     sync.add_argument("--profile", default="general")
+    install = commands.add_parser("install", help="instalar office ou atualizar o perfil atual de um projeto")
+    install.add_argument("project_path", nargs="?", default=".")
+    install.add_argument("--profile", help="perfil para um projeto novo (padrão: office)")
     memory = commands.add_parser("memory", help="ler ou registrar memória")
     memory.add_argument("action", choices=["Read", "Init", "Record", "Recover", "Sync", "Query"], default="Read")
     memory.add_argument("--project-path", default=".")
@@ -88,7 +91,7 @@ def main() -> int:
     try:
         if args.command == "validate":
             _print(validate())
-        elif args.command == "sync":
+        elif args.command in {"sync", "install"}:
             _print(sync_project(args.project_path, args.profile)[1])
         elif args.command == "memory":
             if args.action == "Read":
