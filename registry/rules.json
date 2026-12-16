@@ -64,5 +64,11 @@
     "path": "rules/compliance/lgpd.md",
     "description": "Diretrizes e conformidade com a LGPD (Lei Geral de Proteção de Dados Pessoais).",
     "activation": "profile"
+  },
+  {
+    "id": "git-team",
+    "path": "rules/execution/git-team.md",
+    "description": "Rastreabilidade entre issues, commits e PRs e coordenação de integração em repositórios compartilhados.",
+    "activation": "profile"
   }
 ]

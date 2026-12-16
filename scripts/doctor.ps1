@@ -1,7 +1,13 @@
 [CmdletBinding()]
 param([string]$ProjectPath)
 . (Join-Path $PSScriptRoot 'common.ps1')
-& (Join-Path $PSScriptRoot 'validate.ps1')
+Push-Location -LiteralPath $script:LibraryRoot
+try {
+    & python -B -m agentlib validate
+    if ($LASTEXITCODE -ne 0) { throw "Validacao do catalogo falhou ($LASTEXITCODE)." }
+} finally {
+    Pop-Location
+}
 $command = Get-Command codex -ErrorAction SilentlyContinue
 if ($command) { Write-Output "Codex encontrado: $($command.Source)" } else { Write-Output 'Codex CLI nao encontrado; app/IDE pode ter runtime proprio.' }
 if (-not $ProjectPath) { Write-Output 'Informe -ProjectPath para verificar uma instalacao.'; return }
@@ -21,7 +27,9 @@ $agentsPath = Resolve-Child $target 'AGENTS.md'
 Assert-NoLinks $agentsPath
 $body = Read-Text $agentsPath
 $match = [regex]::Match($body, '(?s)<!-- agent-library:begin -->.*?<!-- agent-library:end -->')
-if (-not $match.Success -or (Get-TextHash $match.Value) -ne $manifest.agentsBlockHash) { throw 'Bloco AGENTS.md ausente ou alterado.' }
+if (-not $match.Success) { throw 'Bloco AGENTS.md ausente ou alterado.' }
+$blockHashes = @((Get-TextHash $match.Value), (Get-TextHash ($match.Value.Replace("`r`n", "`n"))))
+if ($manifest.agentsBlockHash -notin $blockHashes) { throw 'Bloco AGENTS.md ausente ou alterado.' }
 if (Test-Path -LiteralPath (Resolve-Child $target 'AGENTS.override.md')) { Write-Output 'ATENCAO: AGENTS.override.md pode substituir AGENTS.md no projeto.' }
 $config = Resolve-Child $target '.codex/config.toml'
 Assert-NoLinks $config

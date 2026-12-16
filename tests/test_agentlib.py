@@ -3,6 +3,8 @@ import unittest
 from pathlib import Path
 import json
 import sqlite3
+import subprocess
+import sys
 
 from agentlib.catalog import validate
 from agentlib.core import AgentLibError
@@ -16,7 +18,39 @@ from agentlib.tasks import (
 
 class CatalogTests(unittest.TestCase):
     def test_library_catalog_is_consistent(self):
-        self.assertIn("29 skills", validate())
+        self.assertIn("18 agentes", validate())
+        self.assertIn("42 skills", validate())
+
+    def test_office_profile_syncs_all_named_agents(self):
+        with tempfile.TemporaryDirectory() as project:
+            sync_project(project, "office")
+            agents_dir = Path(project) / ".codex/agents"
+            gemini_agents_dir = Path(project) / ".gemini/agents"
+            self.assertEqual(18, len(list(agents_dir.glob("global-*.toml"))))
+            self.assertEqual(18, len(list(gemini_agents_dir.glob("global-*.md"))))
+            for role in ("git-collaboration", "python-specialist", "typescript-specialist"):
+                self.assertTrue((agents_dir / f"global-{role}.toml").is_file())
+                self.assertTrue((gemini_agents_dir / f"global-{role}.md").is_file())
+            installed = Path(project) / ".agent-library"
+            self.assertTrue((installed / "rules/execution/git-team.md").is_file())
+            self.assertTrue((installed / "workflows/operational-readiness.md").is_file())
+            identities = json.loads(
+                (Path(project) / ".agent-library/registry/agent-identities.json").read_text("utf-8")
+            )
+            self.assertEqual(18, len(identities))
+            self.assertEqual("Atlas", identities[0]["personaName"])
+            self.assertEqual(["codex", "gemini"], identities[0]["runtimeTargets"])
+            orchestrator = (agents_dir / "global-orchestrator.toml").read_text("utf-8")
+            self.assertIn('model = "gpt-6.2-sol"', orchestrator)
+            self.assertIn("Atlas", orchestrator)
+            gemini_orchestrator = (gemini_agents_dir / "global-orchestrator.md").read_text("utf-8")
+            self.assertIn("kind: local", gemini_orchestrator)
+            self.assertIn("Atlas", gemini_orchestrator)
+            self.assertNotIn("\nmodel:", gemini_orchestrator)
+            self.assertIn("agent-library-gemini:begin", (Path(project) / "GEMINI.md").read_text("utf-8"))
+            config = (Path(project) / ".codex/config.toml").read_text("utf-8")
+            self.assertIn('web_search = "live"', config)
+            self.assertIn('[tools.web_search]', config)
 
 
 class ProjectLearningSyncTests(unittest.TestCase):
@@ -30,8 +64,30 @@ class ProjectLearningSyncTests(unittest.TestCase):
             sync_project(project, "general")
             self.assertEqual("# Prática comprovada\nUsar teste de contrato.\n", playbook.read_text(encoding="utf-8"))
 
+    def test_gemini_context_outside_managed_block_is_preserved(self):
+        with tempfile.TemporaryDirectory() as project:
+            sync_project(project, "general")
+            gemini = Path(project) / "GEMINI.md"
+            gemini.write_text(gemini.read_text("utf-8") + "\n# Contexto local\nPreservar.\n", encoding="utf-8")
+            sync_project(project, "general")
+            self.assertIn("# Contexto local\nPreservar.", gemini.read_text("utf-8"))
+
 
 class MemoryStorageTests(unittest.TestCase):
+    def test_installed_cli_records_and_recovers_memory_across_processes(self):
+        with tempfile.TemporaryDirectory() as project:
+            sync_project(project, "general")
+            launcher = [sys.executable, "-B", ".agent-library/run_agentlib.py", "memory"]
+            subprocess.run(
+                launcher + ["Record", "--id", "installed-check", "--content", "Checkpoint do projeto"],
+                cwd=project, capture_output=True, check=True,
+            )
+            result = subprocess.run(
+                launcher + ["Read", "--search", "Checkpoint do projeto"],
+                cwd=project, capture_output=True, check=True,
+            )
+            self.assertIn(b"installed-check", result.stdout)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.project = self.temp.name

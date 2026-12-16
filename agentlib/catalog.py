@@ -12,6 +12,7 @@ AGENT_NAME = re.compile(r"^global-[a-z0-9-]+$")
 PROFILE_NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)
 SANDBOXES = {"read-only", "workspace-write"}
+REASONING_EFFORTS = {"low", "medium", "high", "xhigh", "max", "ultra"}
 
 
 def load_catalog(kind: str, root: Path = LIBRARY_ROOT) -> list:
@@ -116,6 +117,7 @@ def validate(root: Path = LIBRARY_ROOT) -> str:
         errors.append(f"Skill registrada sem SKILL.md no disco: {missing}")
 
     agent_names = set()
+    persona_names = set()
     for agent in agents:
         for label, catalog, ids in (("skill", skills, agent.get("preferredSkills")),
                                     ("referencia externa", external, agent.get("externalReferences"))):
@@ -129,6 +131,13 @@ def validate(root: Path = LIBRARY_ROOT) -> str:
         check(bool(AGENT_NAME.match(name)), f"Nome de agente invalido: {name}")
         check(name not in agent_names, f"Nome de agente duplicado: {name}")
         agent_names.add(name)
+        persona_name = str(agent.get("personaName", "")).strip()
+        check(bool(persona_name), f"Nome pessoal ausente: {agent.get('id')}")
+        check(persona_name.casefold() not in persona_names, f"Nome pessoal duplicado: {persona_name}")
+        persona_names.add(persona_name.casefold())
+        check(bool(str(agent.get("model", "")).strip()), f"Modelo ausente: {agent.get('id')}")
+        check(agent.get("modelReasoningEffort") in REASONING_EFFORTS,
+              f"Esforco de raciocinio invalido: {agent.get('id')}")
         check(agent.get("sandbox") in SANDBOXES, f"Sandbox invalido: {agent.get('id')}")
         agent_file = root / agent.get("path", "")
         if agent_file.is_file():

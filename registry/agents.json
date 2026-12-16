@@ -2,15 +2,19 @@
   {
     "id": "orchestrator",
     "name": "global-orchestrator",
+    "personaName": "Atlas",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/orchestrator.md",
-    "description": "Transformar pedidos em entregas verificáveis, coordenando especialistas, contexto, dependências e memória persistente. Ativar: É o ponto de entrada de qualquer pedido de desenvolvimento. Assume implementação direta em tarefas pequenas e coordenação em mudanças que cruzam áreas.",
+    "description": "Transformar pedidos em entregas verificáveis, coordenando especialistas, runtimes Codex/Gemini, contratos, dependências e memória persistente. Ativar: ponto de entrada de qualquer pedido de desenvolvimento; implementa tarefas pequenas e coordena mudanças que cruzam áreas.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-persistent-memory",
       "global-requirements",
       "global-project-discovery",
       "global-task-planning",
-      "global-library-maintenance"
+      "global-library-maintenance",
+      "global-technical-research"
     ],
     "externalReferences": [
       "superpowers",
@@ -21,6 +25,9 @@
   {
     "id": "ceo",
     "name": "global-ceo",
+    "personaName": "Helena",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/ceo.md",
     "description": "Definir direção, prioridades e critérios de sucesso do produto. Ativar: estratégia, posicionamento e trade-offs de negócio entre equipes.",
     "sandbox": "read-only",
@@ -31,6 +38,9 @@
   {
     "id": "product-manager",
     "name": "global-product-manager",
+    "personaName": "Íris",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
     "path": "agents/product-manager.md",
     "description": "Traduzir objetivos em escopo, jornada e critérios verificáveis. Ativar: produto novo, funcionalidade ampla ou requisitos ambíguos.",
     "sandbox": "read-only",
@@ -41,23 +51,30 @@
   {
     "id": "designer",
     "name": "global-designer",
+    "personaName": "Maia",
+    "model": "gpt-6.1-terra",
+    "modelReasoningEffort": "high",
     "path": "agents/designer.md",
-    "description": "Definir fluxos, hierarquia e direção visual implementável. Ativar: novo produto, redesign, identidade, protótipo e experiência complexa.",
+    "description": "Definir experiência, sistema visual, assets de imagem/3D e contrato de handoff implementável. Ativar: novo produto, redesign, identidade, protótipo e experiência complexa.",
     "sandbox": "read-only",
-    "preferredSkills": ["global-web-interface", "global-requirements", "global-testing"],
+    "preferredSkills": ["global-web-interface", "global-image-generation", "global-3d-elements", "global-requirements", "global-testing"],
     "externalReferences": [],
     "protocol": "agents/protocol.md"
   },
   {
     "id": "architect",
     "name": "global-architect",
+    "personaName": "Dédalo",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/architect.md",
     "description": "Definir limites, contratos e decisões que permitam implementar e evoluir o sistema sem complexidade desnecessária. Ativar: Projeto novo com decisões abertas, mudança de arquitetura, integração entre módulos, requisito operacional relevante ou alteração incompatível. Pode ser dispensado em correções locais.",
     "sandbox": "read-only",
     "preferredSkills": [
       "global-architecture",
       "global-requirements",
-      "global-api-contracts"
+      "global-api-contracts",
+      "global-technical-research"
     ],
     "externalReferences": [
       "superpowers",
@@ -68,6 +85,9 @@
   {
     "id": "developer",
     "name": "global-developer",
+    "personaName": "Turing",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
     "path": "agents/developer.md",
     "description": "Entregar mudanças funcionais no fluxo real do projeto, preservando contratos, alterações existentes e comportamento fora do escopo. Ativar: Funcionalidade geral, correção, automação ou refatoração. Em mobile/desktop, carrega a skill de plataforma pertinente e verifica limites reais das ferramentas.",
     "sandbox": "workspace-write",
@@ -85,11 +105,16 @@
   {
     "id": "frontend",
     "name": "global-frontend",
+    "personaName": "Pixel",
+    "model": "gpt-6.1-terra",
+    "modelReasoningEffort": "medium",
     "path": "agents/frontend.md",
-    "description": "Construir interfaces com identidade visual, interação e movimento acessível, conectadas aos contratos do produto e verificadas no navegador. Ativar: Páginas, redesign, componentes, formulários, navegação ou qualidade visual e de interação.",
+    "description": "Construir interfaces com identidade visual, assets de imagem/3D, interação acessível e contratos reais, verificadas no navegador. Ativar: páginas, redesign, componentes, formulários, navegação ou qualidade visual e de interação.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-web-interface",
+      "global-image-generation",
+      "global-3d-elements",
       "global-performance",
       "global-testing"
     ],
@@ -103,13 +128,17 @@
   {
     "id": "backend",
     "name": "global-backend",
+    "personaName": "Nexus",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
     "path": "agents/backend.md",
     "description": "Implementar regras de negócio e contratos de serviço corretos, observáveis e compatíveis com os consumidores. Ativar: APIs, autenticação/autorização, integrações, jobs, transações e regras de domínio no servidor.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-api-contracts",
       "global-security-assessment",
-      "global-performance"
+      "global-performance",
+      "global-testing"
     ],
     "externalReferences": [
       "openai-security",
@@ -120,12 +149,16 @@
   {
     "id": "data",
     "name": "global-data",
+    "personaName": "Ada",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/data.md",
     "description": "Garantir integridade, evolução segura de esquema e consultas adequadas ao comportamento e ao volume conhecido. Ativar: Modelagem, migração, query lenta, integridade, transação, backfill ou comportamento de concorrência no banco.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-data-migrations",
-      "global-query-optimization"
+      "global-query-optimization",
+      "global-database-recovery"
     ],
     "externalReferences": [
       "supabase-postgres"
@@ -135,6 +168,9 @@
   {
     "id": "reviewer",
     "name": "global-reviewer",
+    "personaName": "Crivo",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/reviewer.md",
     "description": "Encontrar defeitos materiais no conjunto final de mudanças, com evidência que ajude o responsável a agir. Ativar: Revisão solicitada, alteração de contrato, mudança com risco relevante ou avaliação independente após integração.",
     "sandbox": "read-only",
@@ -151,6 +187,9 @@
   {
     "id": "qa",
     "name": "global-qa",
+    "personaName": "Vega",
+    "model": "gpt-6-luna",
+    "modelReasoningEffort": "medium",
     "path": "agents/qa.md",
     "description": "Transformar critérios de aceitação em evidências reproduzíveis sobre o comportamento integrado. Ativar: Validação de funcionalidade, regressão, integração, teste de fluxos e investigação de teste instável.",
     "sandbox": "workspace-write",
@@ -167,12 +206,16 @@
   {
     "id": "security",
     "name": "global-security",
+    "personaName": "Sentinela",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
     "path": "agents/security.md",
     "description": "Avaliar riscos concretos nas fronteiras de confiança e propor mitigação proporcional ao produto e à mudança. Ativar: Revisão de segurança solicitada ou alteração material em autenticação, permissões, processamento de entrada, segredos ou dados sensíveis.",
     "sandbox": "read-only",
     "preferredSkills": [
       "global-security-assessment",
-      "global-code-review"
+      "global-code-review",
+      "global-technical-research"
     ],
     "externalReferences": [
       "openai-security"
@@ -182,17 +225,108 @@
   {
     "id": "devops",
     "name": "global-devops",
+    "personaName": "Forge",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
     "path": "agents/devops.md",
     "description": "Preparar ambientes e releases reproduzíveis, com diagnóstico e recuperação adequados ao destino autorizado. Ativar: CI/CD, build, infraestrutura, ambiente, release ou investigação operacional no escopo autorizado.",
     "sandbox": "workspace-write",
     "preferredSkills": [
       "global-release-preparation",
-      "global-incident-triage"
+      "global-incident-triage",
+      "global-technical-research",
+      "global-observability",
+      "global-operational-readiness"
     ],
     "externalReferences": [
       "hashicorp",
       "expo"
     ],
+    "protocol": "agents/protocol.md"
+  },
+  {
+    "id": "researcher",
+    "name": "global-researcher",
+    "personaName": "Farol",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "high",
+    "path": "agents/researcher.md",
+    "description": "Pesquisar documentação, padrões, bibliotecas e referências atuais para reduzir incerteza técnica. Ativar: decisões dependentes de versão, tecnologia desconhecida, comparação de alternativas ou pedido que exija fontes.",
+    "sandbox": "read-only",
+    "preferredSkills": [
+      "global-technical-research",
+      "global-project-discovery",
+      "global-requirements"
+    ],
+    "externalReferences": [
+      "openai",
+      "superpowers"
+    ],
+    "protocol": "agents/protocol.md"
+  },
+  {
+    "id": "maintainer",
+    "name": "global-maintainer",
+    "personaName": "Curador",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
+    "path": "agents/maintainer.md",
+    "description": "Manter sistemas evolutivos, atualizados e operáveis com mudanças incrementais e regressão controlada. Ativar: dependências, depreciações, dívida técnica demonstrada, código legado e manutenção recorrente.",
+    "sandbox": "workspace-write",
+    "preferredSkills": [
+      "global-maintenance-planning",
+      "global-dependency-maintenance",
+      "global-legacy-modernization",
+      "global-testing"
+    ],
+    "externalReferences": [
+      "superpowers"
+    ],
+    "protocol": "agents/protocol.md"
+  },
+  {
+    "id": "git-collaboration",
+    "name": "global-git-collaboration",
+    "personaName": "Linus",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
+    "path": "agents/git-collaboration.md",
+    "description": "Gerenciar a cronologia da entrega com issues, commits claros e pull requests. Coordenar branches, conflitos e integração em equipe.",
+    "sandbox": "workspace-write",
+    "preferredSkills": [
+      "global-git-team-workflow"
+    ],
+    "externalReferences": [],
+    "protocol": "agents/protocol.md"
+  },
+  {
+    "id": "python-specialist",
+    "name": "global-python-specialist",
+    "personaName": "Serpente",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
+    "path": "agents/python-specialist.md",
+    "description": "Tratar empacotamento, compatibilidade, tipagem e runtime Python quando a mudança depender da linguagem.",
+    "sandbox": "workspace-write",
+    "preferredSkills": [
+      "global-python-engineering"
+    ],
+    "externalReferences": [],
+    "protocol": "agents/protocol.md"
+  },
+  {
+    "id": "typescript-specialist",
+    "name": "global-typescript-specialist",
+    "personaName": "Índice",
+    "model": "gpt-6.2-sol",
+    "modelReasoningEffort": "medium",
+    "path": "agents/typescript-specialist.md",
+    "description": "Tratar tipos, contratos, módulos e build TypeScript ou JavaScript quando a mudança depender da linguagem.",
+    "sandbox": "workspace-write",
+    "preferredSkills": [
+      "global-typescript-engineering"
+    ],
+    "externalReferences": [],
     "protocol": "agents/protocol.md"
   }
 ]

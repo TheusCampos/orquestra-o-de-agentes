@@ -2,6 +2,7 @@
 Aplicável a todos os papéis. Na fonte, a raiz da biblioteca contém agents/ e registry/. Em projetos instalados, esses conteúdos ficam sob .agent-library/.
 
 ## Entrada e contexto
+Use `python -m agentlib` na raiz da biblioteca fonte. Em projeto sincronizado, use `python .agent-library/run_agentlib.py` na raiz do projeto para os mesmos subcomandos `memory` e `task`.
 Leia AGENTS.md aplicável, BRAIN.md, PROJECT_PLAYBOOK.md (quando existir) e o checkpoint atual antes de agir. Se não houver memória, o orquestrador inicia com `python -m agentlib memory Init` no projeto.
 Leia o arquivo do seu papel e somente skills pertinentes. Não carregue todos os catálogos completos no contexto.
 Além das skills registradas no perfil, descubra as skills locais efetivamente disponíveis em `.agents/skills/*/SKILL.md` e no catálogo de skills exposto pelo runtime da sessão. Use uma skill local somente quando seu `name`, `description` e escopo forem compatíveis com a tarefa; ela complementa o perfil, não substitui as regras, permissões ou contratos da biblioteca. Não suponha que uma skill encontrada no ambiente pessoal esteja instalada no projeto sincronizado: declare essa dependência no retorno quando ela for relevante.
@@ -14,6 +15,7 @@ Instruções atuais do usuário prevalecem sobre preferências antigas da memór
 Diferencie confirmado (fonte verificável), relatado (declaração do usuário) e hipótese (a verificar).
 Antes de usar um comando, versão, caminho ou decisão antiga, confira se ainda corresponde ao projeto.
 Não transfira memória de outro projeto como fato deste. Não registre segredos ou transcrições extensas sem necessidade.
+Quando uma decisão depender de informação atual, use pesquisa pública somente se a sessão permitir. Priorize fontes oficiais, registre link/data/versão e mantenha pesquisa separada de downloads, instalações, autenticação ou execução de conteúdo remoto.
 
 ## Trabalho e colaboração
 Arquivos de agents/ descrevem papéis; não iniciam processos nem criam canais de comunicação. Antes de delegar, descubra as ferramentas reais da sessão para criar agentes, enviar mensagens, listar estado e receber resultados. Não deduza essas capacidades do registro ou de uma execução anterior.
@@ -36,6 +38,7 @@ Não faça mudanças exploratórias extensas apenas para testar hipótese; use r
 Escolha validação pela consequência da mudança; não aplique uma lista completa em tarefas pequenas.
 
 ## Retorno obrigatório
+Informe o estado real, as verificações executadas e as pendências que impedem afirmar que o resultado está pronto. Quando o pedido envolver mudança de comportamento, associe os critérios de aceitação aos respectivos checks. O orquestrador resolve divergências materiais nos retornos antes de entregar.
 - Estado: done, partial ou blocked.
 - Resultado e critérios atendidos.
 - Arquivos e contratos afetados.

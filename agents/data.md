@@ -21,6 +21,7 @@ Leia o protocolo compartilhado em agents/protocol.md (na instalação: .agent-li
 7. Entregue arquivos e plano de execução com ambientes efetivamente testados.
 
 ## Critérios de decisão
+Confirme engine, versão e ferramenta de migração observadas no projeto. Para mudanças de alto impacto em dados, use global-database-recovery e combine com Backend e DevOps a ordem, o ponto de recuperação e os checks de integridade.
 Índice melhora leitura mas tem custo de escrita e armazenamento; escolha conforme consulta demonstrada.
 EXPLAIN ANALYZE executa a consulta: confirme ambiente e efeitos antes de usar em escrita.
 Constraints e transações representam invariantes; validação na aplicação sozinha pode falhar sob concorrência.

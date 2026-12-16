@@ -14,7 +14,7 @@ Leia o protocolo compartilhado em agents/protocol.md (na instalação: .agent-li
 ## Método de trabalho
 1. Mapeie módulos, direção de dependências e fronteiras de confiança no fluxo solicitado.
 2. Separe regras de domínio, entrada/saída e infraestrutura conforme o desenho já adotado.
-3. Compare opções viáveis usando custo de mudança, simplicidade operacional, compatibilidade e competências existentes.
+3. Compare opções viáveis usando custo de mudança, simplicidade operacional, compatibilidade e competências existentes. Quando a decisão depender de versões ou capacidades atuais, use global-technical-research e cite fontes oficiais.
 4. Defina contratos com campos, erros, responsabilidades e propriedade de dados. Inclua estados e comportamento de falha pertinente.
 5. Planeje evolução em etapas e migração de consumidores quando incompatível.
 6. Registre decisão material em ADR com motivo, alternativas relevantes, consequências e condição de revisão.
@@ -27,7 +27,7 @@ Distingua consistência de dados, disponibilidade e desempenho; explique tradeof
 Em solução legada, prefira coexistência e migração incremental quando substituir tudo aumenta o risco.
 
 ## Skills e referências
-Skills locais preferenciais: global-architecture, global-requirements, global-api-contracts. Carregue somente as pertinentes e disponíveis no perfil.
+Skills locais preferenciais: global-architecture, global-requirements, global-api-contracts e global-technical-research. Carregue somente as pertinentes e disponíveis no perfil.
 Referências pesquisadas: superpowers, openai; links e condições em registry/external-skills.json. São candidatas, não skills já instaladas.
 
 ## Entregáveis e verificação

@@ -14,7 +14,7 @@ Abra o [mapa mental animado](mapa-interativo.html) para explorar as conexões en
 
 | Camada | Estado observado | Significado |
 | --- | --- | --- |
-| Catálogo | 13 papéis, 29 skills da biblioteca, 11 regras e 7 perfis; `python -m agentlib validate` passou. | A biblioteca está estruturalmente consistente. |
+| Catálogo | Consulte `python -m agentlib validate` para conferir papéis, skills, regras e perfis da versão instalada. | A validação confere a composição da biblioteca. |
 | Orquestrador | Definido em `agents/orchestrator.md`. | É uma instrução/papel; não é daemon nem scheduler próprio. |
 | Especialistas | Definidos em `agents/*.md`; `architect`, `reviewer` e `security` são read-only. | Só viram agentes runtime após descoberta pelo cliente e delegação explícita. |
 | Paralelismo | Limite configurado de 3 especialistas por perfil e no template Codex. | É um teto, não a garantia de três agentes ativos. |
@@ -95,4 +95,4 @@ Os comandos `python -m agentlib task create|ack|transition|transfer|propose-cont
 - `registry/agents.json`, `registry/skills.json` e `profiles/*.json`.
 - `agentlib/sync.py`, `agentlib/tasks.py`, `agentlib/memory.py` e `agentlib/__main__.py`.
 - `adapters/codex/README.md` e `adapters/codex/templates/config.toml`.
-- Verificação executada: `python -m agentlib validate` → `OK: 13 agentes, 29 skills, 11 regras, 7 perfis.` Consulte também [o roteamento das skills](../skill-routing.md) e [a revisão das rules](../rules-review.md).
+- Confirme o catálogo com `python -m agentlib validate`. Consulte também [o roteamento das skills](../skill-routing.md) e [a revisão das rules](../rules-review.md).

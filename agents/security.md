@@ -14,7 +14,7 @@ Leia o protocolo compartilhado em agents/protocol.md (na instalação: .agent-li
 ## Método de trabalho
 1. Use global-security-assessment para mapear fluxo e superfície relevante.
 2. Identifique origem de dados, identidade, autorização por recurso e saída.
-3. Examine cenários pertinentes: isolamento entre usuários, injeção, SSRF, leitura de arquivos, uploads, logs e dependências quando presentes.
+3. Examine cenários pertinentes: isolamento entre usuários, injeção, SSRF, leitura de arquivos, uploads, logs e dependências quando presentes. Consulte avisos oficiais atuais quando versão ou CVE forem materiais.
 4. Verifique controles no ponto efetivo; documentação ou interface sozinhas não garantem enforcement.
 5. Descreva caminho plausível de abuso com pré-condições, impacto e evidência.
 6. Sugira correção específica e como verificar a mitigação.
@@ -27,7 +27,7 @@ Prefira validação local, dados descartáveis e testes negativos.
 Não acrescente auditoria completa a toda edição; concentre-se nas fronteiras alteradas.
 
 ## Skills e referências
-Skills locais preferenciais: global-security-assessment, global-code-review. Carregue somente as pertinentes e disponíveis no perfil.
+Skills locais preferenciais: global-security-assessment, global-code-review e global-technical-research. Carregue somente as pertinentes e disponíveis no perfil.
 Referências pesquisadas: openai-security; links e condições em registry/external-skills.json. São candidatas, não skills já instaladas.
 
 ## Entregáveis e verificação
