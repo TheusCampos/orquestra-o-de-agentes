@@ -185,5 +185,93 @@
     "evidence": "python -m agentlib validate e python -m unittest discover -s tests passaram com 100% de sucesso.",
     "confidence": "confirmed",
     "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "action-office-personas-20261113",
+    "timestampUtc": "2026-11-13T15:49:18.025564Z",
+    "actor": "orchestrator",
+    "kind": "action",
+    "content": "Criado perfil office com todos os 13 agentes; catálogo recebeu nomes pessoais, modelos e níveis de raciocínio; gerador Codex passou a incluir identidade e agent-identities.json.",
+    "evidence": "python -m agentlib validate: OK; python -m unittest discover -s tests: 9 testes OK; sincronização do escritório: 121 arquivos.",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "action-codex-gemini-visual-v050-20261216",
+    "timestampUtc": "2026-12-16T14:30:58.569061Z",
+    "actor": "orchestrator",
+    "kind": "action",
+    "content": "Versao 0.5.0: orquestrador, designer, frontend e backend aprofundados; skills global-image-generation e global-3d-elements adicionadas; sync passou a gerar agentes Codex e Gemini com skills portaveis.",
+    "evidence": "python -m agentlib validate: 13 agentes, 31 skills, 11 regras, 8 perfis; python -m unittest discover -s tests: 10 testes OK.",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "decision-research-maintenance-v060",
+    "timestampUtc": "2026-12-16T14:47:11.909370Z",
+    "actor": "orchestrator",
+    "kind": "decision",
+    "content": "Adicionar os papeis global-researcher e global-maintainer, seis skills de pesquisa e manutencao, e habilitar pesquisa web hospedada live sem liberar rede de shell.",
+    "evidence": "registry/agents.json; registry/skills.json; adapters/codex/templates/config.toml; pedido do usuario em 2026-12-16",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "checkpoint-research-maintenance-v060",
+    "timestampUtc": "2026-12-16T14:47:15.695277Z",
+    "actor": "orchestrator",
+    "kind": "checkpoint",
+    "content": "Versao 0.6.0 validada com 15 agentes, 37 skills, 11 regras e 8 perfis; seis skills passaram quick_validate e 10 testes unitarios passaram.",
+    "evidence": "python -m agentlib validate; skill-creator quick_validate; python -m unittest discover -s tests",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "checkpoint-team-devops-v070",
+    "timestampUtc": "2026-12-16T15:07:51.938400Z",
+    "actor": "orchestrator",
+    "kind": "checkpoint",
+    "content": "Versao 0.7.0 adiciona Git de equipe, especialistas Python e TypeScript, recuperacao de banco e prontidao DevOps. Catalogo com 18 agentes, 42 skills, 12 regras e 8 perfis.",
+    "evidence": "agentlib validate e unittest discover -s tests: 10 testes passaram; sem teste multiagente ao vivo.",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "checkpoint-repo-automations",
+    "timestampUtc": "2026-12-16T15:17:01.281834Z",
+    "actor": "orchestrator",
+    "kind": "checkpoint",
+    "content": "PR 1 isolou CI por PR, Dependabot para Actions e ensaio semanal de restauracao SQLite sintetica. CI passou em Python 3.11 e 3.14. Ruleset ativo exige CI Required na main. Agendamentos aguardam merge.",
+    "evidence": "PR 1; Actions run 49830872408; ruleset 29709699; testes locais passaram.",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "checkpoint-atlas-integration-070",
+    "timestampUtc": "2026-12-16T18:56:23.668105Z",
+    "actor": "orchestrator",
+    "kind": "checkpoint",
+    "content": "Corrigido caminho antigo do BRAIN, doctor com validador Python e CLI de memoria e tarefas na instalacao. Codex CLI carrega instrucoes do maestro e skill no perfil office. Descoberta nativa e delegacao real ainda sem prova.",
+    "evidence": "doctor: 175 arquivos; codex debug prompt-input; unittest: 12 testes incluindo gravacao e leitura em processos separados e restauracao SQLite.",
+    "confidence": "confirmed",
+    "supersedes": ""
+  },
+  {
+    "schemaVersion": 1,
+    "id": "checkpoint-git-issue-chronology",
+    "timestampUtc": "2026-12-16T19:24:55.271038Z",
+    "actor": "orchestrator",
+    "kind": "checkpoint",
+    "content": "Agente Git acompanha issues autorizadas e cria commits claros e vinculados ao PR. Encerramento registra evidencia ou motivo. Catalogo e skill validados, com 12 testes aprovados. Sem operacao no GitHub nesta alteracao.",
+    "evidence": "agents/git-collaboration.md; global-git-team-workflow; git-team; unittest discover -s tests; quick_validate.py",
+    "confidence": "confirmed",
+    "supersedes": ""
   }
 ]

@@ -1,5 +1,5 @@
-# Biblioteca global de agentes — 0.4.0
-Base reutilizável para desenvolver sistemas e sites com Codex. Agentes e skills em português, sem stack obrigatória.
+# Biblioteca global de agentes — 0.7.0
+Base reutilizável para desenvolver sistemas e sites com Codex e Gemini CLI. Agentes e skills em português, sem stack obrigatória.
 A fonte central fica nesta pasta; cada projeto recebe uma instalação por perfil.
 
 ## Começar
@@ -13,7 +13,7 @@ Abra uma nova sessão Codex na pasta do projeto e peça:
 > Examine o projeto, use o orquestrador da biblioteca e implemente o pedido. Delegue as partes independentes quando houver suporte, integre e valide.
 
 ## Perfis
-general, website, fullstack, api, automation, mobile e desktop.
+general, website, fullstack, api, automation, mobile, desktop e office.
 Mobile e desktop usam especialistas gerais com skills locais para ciclo de vida, integração nativa e limites de verificação.
 
 ## Sincronizar
@@ -28,9 +28,9 @@ Destinos devem ser pastas normais, sem links/junctions no caminho gerenciado. Pe
 Não há instalação automática em ~/.codex ou ~/.agents. Para reutilizar em outro projeto, execute install/sync no destino autorizado.
 
 ## Organização
-- agents/: contratos de treze papéis e protocolo compartilhado; CEO, Product Manager e Designer complementam os especialistas técnicos.
+- agents/: contratos de dezoito papéis e protocolo compartilhado.
 - BRAIN.md e memory/events.jsonl: contexto curado e histórico persistente do projeto.
-- skills/: vinte e sete procedimentos catalogados em SKILL.md.
+- skills/: quarenta e dois procedimentos catalogados em SKILL.md.
 - rules/: regras gerais, de tecnologia e de execução.
 - profiles/ e registry/: composição e catálogos JSON.
 - workflows/ e templates/: etapas e estado de trabalho.
@@ -40,7 +40,7 @@ Não há instalação automática em ~/.codex ou ~/.agents. Para reutilizar em o
 
 ## Fontes externas e compatibilidade
 Links pesquisados estão em docs/skill-sources.md; nenhuma skill remota é executada ou instalada automaticamente.
-O adaptador segue a [documentação de subagentes Codex](https://developers.openai.com/codex/multi-agent) e de [skills](https://developers.openai.com/codex/skills).
+Os adaptadores seguem a documentação de [subagentes Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents), [subagentes Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) e [skills Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/creating-skills.md).
 A existência dos arquivos não prova que o cliente os carregou. Execute doctor e confira em uma nova sessão.
 
 Não execute duas sincronizações simultâneas no mesmo destino. O rollback restaura arquivos se houver falha de escrita; pode deixar diretórios vazios. Interrupção abrupta do processo exige conferir integridade com doctor.
@@ -54,9 +54,24 @@ A sincronização inicializa o cérebro de cada projeto quando ausente e preserv
 python -m agentlib memory Read --project-path .
 python -m agentlib task show --project-path . --id TASK-001
 ```
-No projeto instalado, o script fica em .agent-library/scripts/memory.ps1.
-Veja [protocolo de memória](docs/memory.md), [fontes por especialidade](docs/skill-sources.md) e [verificação da versão](evaluations/results/verification-0.4.0.md).
+Na raiz de um projeto instalado, use `python .agent-library/run_agentlib.py memory Read --project-path .` ou o subcomando `task` pelo mesmo launcher. Os comandos acima com `-m agentlib` partem da biblioteca fonte.
+Veja [protocolo de memória](docs/memory.md), [fontes por especialidade](docs/skill-sources.md) e [verificação da versão](evaluations/results/verification-0.5.0.md).
 O arquivo é durável, mas nenhuma ferramenta pode lembrar conteúdo que não foi registrado ou que não consegue ler.
+
+## Melhorias da versão 0.7.0
+
+Git Collaboration atende repositórios de equipe. Especialistas de Python e TypeScript/JavaScript atendem mudanças que dependem da linguagem, runtime ou tooling. Data cobre recuperação de banco e DevOps ganhou um fluxo de prontidão operacional. Veja [desenvolvimento em equipe e operação](docs/equipe-e-operacao.md).
+
+## Melhorias da versão 0.6.0
+Foram adicionados `global-researcher` (Farol) e `global-maintainer` (Curador), presentes nos oito perfis.
+Seis skills novas cobrem pesquisa técnica, planejamento de manutenção, dependências, modernização de legado, observabilidade e acessibilidade.
+Novas configurações Codex usam pesquisa hospedada live com contexto alto. Pesquisa continua separada de rede para comandos, downloads, instalações e ações externas.
+
+## Melhorias da versão 0.5.0
+Designer, frontend, backend e orquestrador agora têm contratos mais explícitos para handoff visual, contratos de API, gates de integração, observabilidade e roteamento independente de provedor.
+Os perfis visuais incluem `global-image-generation` e `global-3d-elements`, com briefing, formatos, performance, acessibilidade e fallback.
+O sincronizador gera os mesmos papéis em `.codex/agents` e `.gemini/agents`, compartilha skills por `.agents/skills` e preserva blocos gerenciados separados em `AGENTS.md` e `GEMINI.md`.
+Modelos Codex usam identificadores atuais no catálogo; Gemini herda o modelo ativo por padrão para não fixar uma opção indisponível na conta.
 
 ## Melhorias da versão 0.4.0
 Python é a implementação principal para validação, sincronização, memória e tarefas; scripts PowerShell permanecem como compatibilidade legada.

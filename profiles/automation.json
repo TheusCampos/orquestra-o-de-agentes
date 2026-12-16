@@ -5,7 +5,12 @@
   "agents": [
     "orchestrator",
     "product-manager",
+    "researcher",
     "developer",
+    "maintainer",
+    "git-collaboration",
+    "python-specialist",
+    "typescript-specialist",
     "reviewer",
     "qa"
   ],
@@ -18,9 +23,19 @@
     "global-feature-delivery",
     "global-library-maintenance",
     "global-persistent-memory",
-    "global-requirements"
+    "global-requirements",
+    "global-technical-research",
+    "global-git-team-workflow",
+    "global-python-engineering",
+    "global-typescript-engineering",
+    "global-operational-readiness",
+    "global-maintenance-planning",
+    "global-dependency-maintenance",
+    "global-legacy-modernization",
+    "global-observability"
   ],
   "rules": [
+    "git-team",
     "engineering",
     "quality",
     "learning",

@@ -5,7 +5,9 @@ em qualquer sistema operacional com Python 3.9+.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
@@ -14,6 +16,12 @@ from .core import (
     file_hash, read_json, read_text, resolve_child, text_hash, write_atomic
 )
 from .catalog import load_profile, load_catalog, select, validate
+
+
+def _managed_block_hash(text: str) -> str:
+    """Hash estavel mesmo quando um editor Windows converte LF para CRLF."""
+    return text_hash(text.replace("\r\n", "\n"))
+
 
 def _add_source(desired: Dict[str, str], relative: str) -> None:
     path = LIBRARY_ROOT / relative
@@ -62,6 +70,7 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
     
     protocol = read_text(LIBRARY_ROOT / "agents/protocol.md")
     _add_source(desired, "agents/protocol.md")
+    _add_source(desired, "run_agentlib.py")
     
     # Scripts legacy, se existirem (para retrocompatibilidade parcial, se ainda estiverem migrando)
     for script_name in ["common.ps1", "memory.ps1"]:
@@ -77,20 +86,38 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
         agent_path = agent.get("path", "")
         _add_source(desired, agent_path)
         body = read_text(resolve_child(LIBRARY_ROOT, agent_path))
-        instructions = f"{protocol}\n{body}\nLeia .agent-library/profiles/active.json e as regras/skills pertinentes ao escopo. Respeite instrucoes locais e limites da sessao."
+        persona_name = agent.get("personaName")
+        identity = (
+            f"Sua identidade no escritorio e {persona_name}. Seu identificador tecnico permanece "
+            f"{agent.get('name')}; use o nome {persona_name} ao se apresentar e nos retornos."
+        )
+        instructions = f"{identity}\n\n{protocol}\n{body}\nLeia .agent-library/profiles/active.json e as regras/skills pertinentes ao escopo. Respeite instrucoes locais e limites da sessao."
         
         # Emulando Convert-ToTomlLiteral (simplificado)
         def toml_literal(s):
             return json.dumps(s) if s else '""'
-            
-        import json
+
+        display_description = f"{persona_name} — {agent.get('description')}"
         toml_content = [
             f"name = {toml_literal(agent.get('name'))}",
-            f"description = {toml_literal(agent.get('description'))}",
+            f"description = {toml_literal(display_description)}",
+            f"model = {toml_literal(agent.get('model'))}",
+            f"model_reasoning_effort = {toml_literal(agent.get('modelReasoningEffort'))}",
             f"sandbox_mode = {toml_literal(agent.get('sandbox'))}",
             f"developer_instructions = {toml_literal(instructions)}\n"
         ]
         desired[f".codex/agents/{agent.get('name')}.toml"] = "\n".join(toml_content)
+        gemini_content = [
+            "---",
+            f"name: {agent.get('name')}",
+            f"description: {json.dumps(display_description, ensure_ascii=False)}",
+            "kind: local",
+            "---",
+            "",
+            instructions,
+            "",
+        ]
+        desired[f".gemini/agents/{agent.get('name')}.md"] = "\n".join(gemini_content)
 
     for skill in skills:
         folder = resolve_child(LIBRARY_ROOT, skill.get("path", ""))
@@ -115,11 +142,24 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
 
     desired[".agent-library/profiles/active.json"] = dump_json(profile_data)
     desired[".agent-library/registry/agents.json"] = dump_json(agents)
+    desired[".agent-library/registry/agent-identities.json"] = dump_json([
+        {
+            "id": agent.get("id"),
+            "technicalName": agent.get("name"),
+            "personaName": agent.get("personaName"),
+            "model": agent.get("model"),
+            "modelReasoningEffort": agent.get("modelReasoningEffort"),
+            "runtimeTargets": ["codex", "gemini"],
+            "geminiModelPolicy": "inherit-active-model",
+        }
+        for agent in agents
+    ])
     desired[".agent-library/registry/skills.json"] = dump_json(skills)
     desired[".agent-library/registry/rules.json"] = dump_json(rules)
     
     for f in ["registry/sources.lock.json", "registry/external-skills.json", "registry/workspace-skill-routing.json", "VERSION"]:
         _add_source(desired, f)
+    _add_source(desired, "adapters/gemini/README.md")
 
     config_relative = ".codex/config.toml"
     config_path = resolve_child(target, config_relative)
@@ -151,11 +191,13 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
         begin_marker,
         "# Desenvolvimento com a biblioteca global",
         "Atue como orquestrador seguindo .agent-library/agents/orchestrator.md.",
-        "No inicio de cada sessao, leia BRAIN.md e PROJECT_PLAYBOOK.md na raiz do projeto; recupere historico usando agentlib/memory.py quando necessario.",
-        "Registre decisoes, acoes comprovadas e checkpoint via memory.py. Em paralelo, somente o orquestrador escreve; especialistas retornam deltas.",
+        "No inicio de cada sessao, leia BRAIN.md e PROJECT_PLAYBOOK.md na raiz do projeto.",
+        "Na raiz deste projeto instalado, use python .agent-library/run_agentlib.py memory Read --project-path . para consultar o historico. Use o mesmo launcher para memory Record e task. Em paralelo, somente o orquestrador escreve memoria; especialistas retornam deltas.",
         "Leia .agent-library/profiles/active.json e PROJECT_CONTEXT.md do projeto quando existir.",
         "Regras essenciais: .agent-library/rules/core/engineering.md, .agent-library/rules/core/quality.md, .agent-library/rules/core/learning.md e .agent-library/rules/execution/permissions.md.",
         "Consulte .agent-library/registry para selecionar apenas skills e regras aplicaveis. Complemente com skills realmente disponiveis em .agents/skills/*/SKILL.md ou no catalogo do runtime, lendo somente as pertinentes; skills do ambiente nao sao assumidas como portaveis.",
+        "Leia .agent-library/registry/agent-identities.json para usar os nomes pessoais dos agentes e seus identificadores tecnicos global-*.",
+        "Use pesquisa web para fatos atuais e referencias quando ela estiver disponivel; priorize fontes oficiais. Pesquisa nao autoriza downloads, instalacoes, logins ou execucao de conteudo remoto.",
         "Delegue explicitamente partes independentes de tarefas complexas aos especialistas global-* disponiveis; sem ferramentas de subagentes, execute os papeis sequencialmente.",
         "Respeite instrucoes locais mais especificas, autorizacao do usuario e limites efetivos da sessao.",
         end_marker
@@ -174,7 +216,6 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
     if begin_count != end_count or begin_count > 1:
         raise AgentLibError("Marcadores invalidos em AGENTS.md.")
         
-    import re
     match = re.search(f"(?s){re.escape(begin_marker)}.*?{re.escape(end_marker)}", existing)
     if begin_count == 1 and not match:
         raise AgentLibError("Ordem dos marcadores invalida.")
@@ -182,7 +223,7 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
     if match:
         if not previous:
             raise AgentLibError("Bloco de biblioteca sem manifesto; reconciliar antes de instalar.")
-        if text_hash(match.group(0)) != previous.get("agentsBlockHash"):
+        if _managed_block_hash(match.group(0)) != previous.get("agentsBlockHash"):
             raise AgentLibError("Bloco gerenciado de AGENTS.md alterado localmente.")
         new_agents = existing[:match.start()] + block + existing[match.end():]
     else:
@@ -190,6 +231,41 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
             raise AgentLibError("Bloco gerenciado removido de AGENTS.md.")
         separator = "\n\n" if existing and not existing.endswith("\n") else ("\n" if existing else "")
         new_agents = existing + separator + block + "\n"
+
+    gemini_begin = "<!-- agent-library-gemini:begin -->"
+    gemini_end = "<!-- agent-library-gemini:end -->"
+    gemini_block = "\n".join([
+        gemini_begin,
+        "# Desenvolvimento com a biblioteca global",
+        "Atue como orquestrador seguindo .agent-library/agents/orchestrator.md e o protocolo compartilhado.",
+        "Leia BRAIN.md, PROJECT_PLAYBOOK.md e .agent-library/profiles/active.json antes de planejar.",
+        "Use os subagentes global-* em .gemini/agents somente quando a divisao trouxer ganho real; preserve ownership e contratos.",
+        "Descubra skills em .agents/skills e carregue apenas as pertinentes. Codex e Gemini sao runtimes; criterios e contratos da biblioteca permanecem os mesmos.",
+        "Registre decisoes e checkpoints pela memoria do projeto. Respeite instrucoes locais, permissoes e o pedido atual.",
+        "Use python .agent-library/run_agentlib.py memory Read --project-path . na raiz do projeto para consultar memoria.",
+        gemini_end,
+    ])
+    gemini_path = resolve_child(target, "GEMINI.md")
+    assert_no_links(gemini_path)
+    if gemini_path.is_dir():
+        raise AgentLibError("GEMINI.md e uma pasta.")
+    existing_gemini = read_text(gemini_path) if gemini_path.is_file() else ""
+    gemini_begin_count = existing_gemini.count(gemini_begin)
+    gemini_end_count = existing_gemini.count(gemini_end)
+    if gemini_begin_count != gemini_end_count or gemini_begin_count > 1:
+        raise AgentLibError("Marcadores invalidos em GEMINI.md.")
+    gemini_match = re.search(f"(?s){re.escape(gemini_begin)}.*?{re.escape(gemini_end)}", existing_gemini)
+    if gemini_begin_count == 1 and not gemini_match:
+        raise AgentLibError("Ordem dos marcadores invalida em GEMINI.md.")
+    if gemini_match:
+        if not previous or not previous.get("geminiBlockHash"):
+            raise AgentLibError("Bloco Gemini da biblioteca sem manifesto; reconciliar antes de instalar.")
+        if _managed_block_hash(gemini_match.group(0)) != previous.get("geminiBlockHash"):
+            raise AgentLibError("Bloco gerenciado de GEMINI.md alterado localmente.")
+        new_gemini = existing_gemini[:gemini_match.start()] + gemini_block + existing_gemini[gemini_match.end():]
+    else:
+        gemini_separator = "\n\n" if existing_gemini and not existing_gemini.endswith("\n") else ("\n" if existing_gemini else "")
+        new_gemini = existing_gemini + gemini_separator + gemini_block + "\n"
 
     hashes = [{"path": k, "hash": text_hash(v)} for k, v in desired.items()]
     
@@ -203,7 +279,8 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
         "libraryVersion": version_text,
         "profile": profile_name,
         "files": hashes,
-        "agentsBlockHash": text_hash(block)
+        "agentsBlockHash": _managed_block_hash(block),
+        "geminiBlockHash": _managed_block_hash(gemini_block)
     }
 
     brain_path = resolve_child(target, "BRAIN.md")
@@ -226,6 +303,7 @@ def _sync_project_unlocked(project_path: str, profile_name: str = "general") -> 
             desired["PROJECT_PLAYBOOK.md"] = read_text(template_playbook)
 
     desired["AGENTS.md"] = new_agents
+    desired["GEMINI.md"] = new_gemini
     desired[".agent-library/manifest.json"] = dump_json(manifest)
 
     changed = []

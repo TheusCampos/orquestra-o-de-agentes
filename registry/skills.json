@@ -230,5 +230,109 @@
     "description": "Implementar diretrizes, avisos de privacidade, consentimento de cookies e tratamento seguro de dados pessoais conforme a LGPD.",
     "origin": "local",
     "version": "0.3.0"
+  },
+  {
+    "id": "global-image-generation",
+    "name": "global-image-generation",
+    "path": "skills/design/global-image-generation",
+    "description": "Criar ou editar imagens para produtos digitais com briefing, consistência de marca, formatos de entrega e validação no contexto final.",
+    "origin": "local",
+    "version": "0.5.0"
+  },
+  {
+    "id": "global-3d-elements",
+    "name": "global-3d-elements",
+    "path": "skills/design/global-3d-elements",
+    "description": "Projetar, gerar, otimizar e integrar elementos 3D em sites e aplicativos com performance, acessibilidade e fallback.",
+    "origin": "local",
+    "version": "0.5.0"
+  },
+  {
+    "id": "global-technical-research",
+    "name": "global-technical-research",
+    "path": "skills/core/global-technical-research",
+    "description": "Pesquisar documentação e referências técnicas atuais quando uma decisão depende de versão, comportamento externo ou evidência verificável.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-maintenance-planning",
+    "name": "global-maintenance-planning",
+    "path": "skills/core/global-maintenance-planning",
+    "description": "Priorizar e dividir manutenção de software em lotes verificáveis com risco, dependências e recuperação explícitos.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-dependency-maintenance",
+    "name": "global-dependency-maintenance",
+    "path": "skills/core/global-dependency-maintenance",
+    "description": "Avaliar e atualizar dependências, runtimes e ferramentas com compatibilidade, segurança e regressão controladas.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-legacy-modernization",
+    "name": "global-legacy-modernization",
+    "path": "skills/core/global-legacy-modernization",
+    "description": "Modernizar código legado incrementalmente preservando comportamento, contratos e capacidade de recuperação.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-observability",
+    "name": "global-observability",
+    "path": "skills/infrastructure/global-observability",
+    "description": "Projetar ou melhorar logs, métricas, traces e alertas para diagnosticar comportamento e operar serviços com sinais úteis.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-accessibility",
+    "name": "global-accessibility",
+    "path": "skills/web/global-accessibility",
+    "description": "Projetar, implementar e verificar acessibilidade em interfaces web ou mobile com critérios observáveis.",
+    "origin": "local",
+    "version": "0.6.0"
+  },
+  {
+    "id": "global-git-team-workflow",
+    "name": "global-git-team-workflow",
+    "path": "skills/core/global-git-team-workflow",
+    "description": "Acompanhar entregas por issues, commits e pull requests, coordenando branches, conflitos e integração em repositórios compartilhados.",
+    "origin": "local",
+    "version": "0.7.0"
+  },
+  {
+    "id": "global-python-engineering",
+    "name": "global-python-engineering",
+    "path": "skills/core/global-python-engineering",
+    "description": "Implementar e verificar mudanças específicas do ecossistema Python.",
+    "origin": "local",
+    "version": "0.7.0"
+  },
+  {
+    "id": "global-typescript-engineering",
+    "name": "global-typescript-engineering",
+    "path": "skills/core/global-typescript-engineering",
+    "description": "Implementar e verificar mudanças específicas de TypeScript e JavaScript.",
+    "origin": "local",
+    "version": "0.7.0"
+  },
+  {
+    "id": "global-database-recovery",
+    "name": "global-database-recovery",
+    "path": "skills/data/global-database-recovery",
+    "description": "Planejar e verificar recuperação de banco e compatibilidade de migrações.",
+    "origin": "local",
+    "version": "0.7.0"
+  },
+  {
+    "id": "global-operational-readiness",
+    "name": "global-operational-readiness",
+    "path": "skills/infrastructure/global-operational-readiness",
+    "description": "Definir e verificar CI, promoção, observabilidade e recuperação.",
+    "origin": "local",
+    "version": "0.7.0"
   }
 ]

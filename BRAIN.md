@@ -3,7 +3,7 @@ Este arquivo deve ser lido no início de cada sessão. Ele guarda contexto curad
 Memória é contexto histórico. O pedido atual e as instruções aplicáveis prevalecem.
 
 ## Identidade e objetivo
-Biblioteca global reutilizavel de agentes para programar sistemas e sites. Raiz: C:/Users/Matheus/Desktop/agent. Integracao inicial: Codex. Versao em validacao: 0.3.0.
+Biblioteca reutilizável de agentes para desenvolver sistemas e sites. A raiz da biblioteca fonte é o diretório que contém este arquivo, agentlib/ e registry/. Consulte VERSION para a versão da árvore atual.
 
 ## Preferências confirmadas
 Usuario solicitou agentes, skills, regras e um orquestrador; aprovou a construcao e depois pediu especificacoes mais profundas e memoria de conversas/acoes. Fonte: pedidos desta conversa em 2026-10-06. Comunicacao desta conversa em portugues.
@@ -27,34 +27,10 @@ Em trabalho paralelo, o orquestrador centraliza escrita. Agentes read-only retor
 - [decision-site-test-local] confirmed: Teste solicitado implementado como landing page Nexo local em HTML/CSS/JS puro, sem backend ou publicacao; pasta SITE TESTE na Area de Trabalho.
 - [decision-fix-library-v030] confirmed: Exigir mapa runtime e ACK de contratos; persistir journal/resumo atomicos com recuperacao explicita; frontend orientado por briefing, motion acessivel e QA real. Preservar v1 e refazer Nexo em .work/site-teste-v2.
 - [c09d56ddfee54508af71a0466fa3b372] confirmed: Persistencia de memoria expandida para JSON estruturado (memory/events.json) e banco relacional SQLite (memory/memory.sqlite) com suporte a consultas SQL e sincronizacao automatica.
+- [decision-research-maintenance-v060] confirmed: Adicionar os papeis global-researcher e global-maintainer, seis skills de pesquisa e manutencao, e habilitar pesquisa web hospedada live sem liberar rede de shell.
 ## Checkpoint atual
-[70364cd9cfd44ab7b0f1bd022cfebbc8] Push concluido para TheusCampos/orquestra-o-de-agentes, branch main acompanhando origin/main. Historicos independentes integrados no merge d1c3b78; conflitos em BRAIN.md e README.md resolvidos mantendo versoes locais mais recentes. Biblioteca completa incluida pelo commit preexistente b0b7621.
+[checkpoint-git-issue-chronology] Agente Git acompanha issues autorizadas e cria commits claros e vinculados ao PR. Encerramento registra evidencia ou motivo. Catalogo e skill validados, com 12 testes aprovados. Sem operacao no GitHub nesta alteracao.
 ## Eventos recentes (historico completo: memory/events.jsonl)
-
-### request-initial | request | reported | user
-Data UTC: 2026-10-07T00:10:30.1339702Z
-> Criar uma biblioteca global de agentes, skills e regras com orquestrador para desenvolver sistemas e sites; pesquisar referencias na internet.
-> Fonte/evidencia: Primeiro pedido desta conversa, 2026-10-06.
-
-### action-v010 | action | confirmed | orchestrator
-Data UTC: 2026-10-07T00:10:32.1937632Z
-> Versao 0.1.0 construida com dez agentes, onze skills, regras, perfis e integracao Codex; validacao e testes de sincronizacao passaram.
-> Fonte/evidencia: evaluations/results/verification.md; autorizacao do usuario: Pode fazer.
-
-### request-deepen-memory | request | reported | user
-Data UTC: 2026-10-07T00:10:33.3034693Z
-> Aprofundar descricoes e construcao dos agentes, pesquisar skills no GitHub e criar cerebro persistente para conversas e acoes.
-> Fonte/evidencia: Pedido atual desta conversa, 2026-10-06.
-
-### decision-memory-design | decision | confirmed | orchestrator
-Data UTC: 2026-10-07T00:10:35.1949571Z
-> Usar BRAIN.md por projeto como resumo curado, memory/events.jsonl como historico e escritor central no orquestrador. Preservar memoria nas sincronizacoes e consultar contexto ao iniciar sessao.
-> Fonte/evidencia: Implementacao em scripts/memory.ps1, scripts/sync-project.ps1 e agents/protocol.md.
-
-### action-v020 | action | confirmed | orchestrator
-Data UTC: 2026-10-07T00:13:59.7845103Z
-> Dez agentes aprofundados com protocolo operacional; vinte skills e perfis atualizados; pesquisa por especialidade; cerebro e historico implementados e preservados pela sincronizacao. Validacao e testes de memoria/integracao passaram.
-> Fonte/evidencia: evaluations/results/verification-0.2.0.md; scripts/test-memory.ps1; scripts/test-integration.ps1.
 
 ### checkpoint-v020 | checkpoint | confirmed | orchestrator
 Data UTC: 2026-10-07T00:14:01.3872077Z
@@ -115,4 +91,44 @@ Data UTC: 2026-10-21T20:39:53.336136Z
 Data UTC: 2026-10-21T20:40:08.011994Z
 > Implementadas skills global-seo e global-lgpd-compliance, regra rules/compliance/lgpd.md, e triplo armazenamento de eventos em .jsonl, .json e .sqlite com 7 testes unitarios validados.
 > Fonte/evidencia: python -m agentlib validate e python -m unittest discover -s tests passaram com 100% de sucesso.
+
+### action-office-personas-20261113 | action | confirmed | orchestrator
+Data UTC: 2026-11-13T15:49:18.025564Z
+> Criado perfil office com todos os 13 agentes; catálogo recebeu nomes pessoais, modelos e níveis de raciocínio; gerador Codex passou a incluir identidade e agent-identities.json.
+> Fonte/evidencia: python -m agentlib validate: OK; python -m unittest discover -s tests: 9 testes OK; sincronização do escritório: 121 arquivos.
+
+### action-codex-gemini-visual-v050-20261216 | action | confirmed | orchestrator
+Data UTC: 2026-12-16T14:30:58.569061Z
+> Versao 0.5.0: orquestrador, designer, frontend e backend aprofundados; skills global-image-generation e global-3d-elements adicionadas; sync passou a gerar agentes Codex e Gemini com skills portaveis.
+> Fonte/evidencia: python -m agentlib validate: 13 agentes, 31 skills, 11 regras, 8 perfis; python -m unittest discover -s tests: 10 testes OK.
+
+### decision-research-maintenance-v060 | decision | confirmed | orchestrator
+Data UTC: 2026-12-16T14:47:11.909370Z
+> Adicionar os papeis global-researcher e global-maintainer, seis skills de pesquisa e manutencao, e habilitar pesquisa web hospedada live sem liberar rede de shell.
+> Fonte/evidencia: registry/agents.json; registry/skills.json; adapters/codex/templates/config.toml; pedido do usuario em 2026-12-16
+
+### checkpoint-research-maintenance-v060 | checkpoint | confirmed | orchestrator
+Data UTC: 2026-12-16T14:47:15.695277Z
+> Versao 0.6.0 validada com 15 agentes, 37 skills, 11 regras e 8 perfis; seis skills passaram quick_validate e 10 testes unitarios passaram.
+> Fonte/evidencia: python -m agentlib validate; skill-creator quick_validate; python -m unittest discover -s tests
+
+### checkpoint-team-devops-v070 | checkpoint | confirmed | orchestrator
+Data UTC: 2026-12-16T15:07:51.938400Z
+> Versao 0.7.0 adiciona Git de equipe, especialistas Python e TypeScript, recuperacao de banco e prontidao DevOps. Catalogo com 18 agentes, 42 skills, 12 regras e 8 perfis.
+> Fonte/evidencia: agentlib validate e unittest discover -s tests: 10 testes passaram; sem teste multiagente ao vivo.
+
+### checkpoint-repo-automations | checkpoint | confirmed | orchestrator
+Data UTC: 2026-12-16T15:17:01.281834Z
+> PR 1 isolou CI por PR, Dependabot para Actions e ensaio semanal de restauracao SQLite sintetica. CI passou em Python 3.11 e 3.14. Ruleset ativo exige CI Required na main. Agendamentos aguardam merge.
+> Fonte/evidencia: PR 1; Actions run 49830872408; ruleset 29709699; testes locais passaram.
+
+### checkpoint-atlas-integration-070 | checkpoint | confirmed | orchestrator
+Data UTC: 2026-12-16T18:56:23.668105Z
+> Corrigido caminho antigo do BRAIN, doctor com validador Python e CLI de memoria e tarefas na instalacao. Codex CLI carrega instrucoes do maestro e skill no perfil office. Descoberta nativa e delegacao real ainda sem prova.
+> Fonte/evidencia: doctor: 175 arquivos; codex debug prompt-input; unittest: 12 testes incluindo gravacao e leitura em processos separados e restauracao SQLite.
+
+### checkpoint-git-issue-chronology | checkpoint | confirmed | orchestrator
+Data UTC: 2026-12-16T19:24:55.271038Z
+> Agente Git acompanha issues autorizadas e cria commits claros e vinculados ao PR. Encerramento registra evidencia ou motivo. Catalogo e skill validados, com 12 testes aprovados. Sem operacao no GitHub nesta alteracao.
+> Fonte/evidencia: agents/git-collaboration.md; global-git-team-workflow; git-team; unittest discover -s tests; quick_validate.py
 <!-- memory:end -->

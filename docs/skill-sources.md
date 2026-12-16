@@ -7,6 +7,9 @@ A biblioteca implementa procedimentos próprios. Os links abaixo são referênci
 | Frontend e design | [Anthropic frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Referência para direção visual; manter escolhas do usuário e identidade existente. |
 | React e Next.js | [Vercel react-best-practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | Otimização em stack compatível; medir problema real antes de aplicar. |
 | Backend e segurança | [OpenAI security-threat-model](https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model) | Modelagem de ameaças; não substitui verificação de controles. |
+| Gemini CLI | [Custom subagents](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) | Formato e descoberta de agentes de projeto em `.gemini/agents`. |
+| Skills portáveis | [Gemini CLI Agent Skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/creating-skills.md) | Confirma `.agents/skills` como alias de workspace e o frontmatter name/description. |
+| Imagem e 3D | [Codex SVG & 3D Design](https://learn.chatgpt.com/guides/svg-3d-design) | Fluxo de concept art para SVG e cenas 3D; a biblioteca mantém implementação independente de ferramenta. |
 | Banco de dados | [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Referência Postgres/Supabase; confirmar banco e recursos usados. |
 | QA e navegador | [Anthropic webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) | Testes web; conferir dependências e ferramentas disponíveis. |
 | Revisão e depuração | [Superpowers systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) e [requesting-code-review](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review) | Investigar causa e revisar evidência; adoção exige avaliação das prescrições do pacote. |
