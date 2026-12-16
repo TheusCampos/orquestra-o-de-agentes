@@ -1,5 +1,5 @@
 # Pesquisa de skills por especialidade — 2026-10-06
-A biblioteca implementa procedimentos próprios. Os links abaixo são referências avaliadas na pesquisa e candidatas a importação; nenhum pacote remoto foi instalado.
+A biblioteca implementa 43 procedimentos próprios catalogados em `registry/skills.json` (estado v0.8.0). Os links abaixo são referências avaliadas na pesquisa e candidatas a importação; nenhum pacote remoto foi instalado ou executado automaticamente.
 
 | Área | Fonte primária | Aplicação e limite |
 |---|---|---|

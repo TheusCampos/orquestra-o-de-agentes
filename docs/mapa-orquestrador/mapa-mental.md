@@ -1,43 +1,57 @@
-# Mapa mental — orquestrador e agentes
+# Mapa mental — orquestrador e agentes (v0.8.0)
 
 ```mermaid
 mindmap
-  root((Biblioteca de orquestração))
+  root((Biblioteca de orquestração 0.8.0))
     Fonte da verdade
       agents
-        10 papéis declarativos
+        18 papéis com persona
         protocolo compartilhado
       registry
-        agentes
-        skills
-        regras
+        agentes e skills
+        12 regras
+        roteamento de ambiente
       profiles
-        7 composições
-      agentlib
-        sync
-        tasks
-        memory
-        validate
-    Orquestrador
+        8 composições
+        office completo
+      workflows
+        7 fluxos operacionais
+      agentlib e CLI
+        orquestrador install
+        sync e validate
+        tasks e memory
+    Orquestrador Atlas
       entrada de todo pedido
       lê contexto e memória
       define contrato de entrega
       seleciona perfil e especialistas
       integra e valida
       único escritor de memória no paralelo
-    Especialistas
-      arquitetura
-      desenvolvimento geral
-      frontend
-      backend
-      dados
-      QA
-      revisão independente
-      segurança
-      DevOps
+    Especialistas 17
+      Estratégia e Produto
+        Helena CEO
+        Íris Product Manager
+        Farol Researcher
+        Maia Designer
+      Arquitetura e Engenharia
+        Dédalo Architect
+        Turing Developer
+        Pixel Frontend
+        Nexus Backend
+      Dados, Stack e Manutenção
+        Ada Data
+        Curador Maintainer
+        Serpente Python
+        Índice TypeScript
+      Qualidade, Segurança, Git e Operação
+        Vega QA
+        Crivo Reviewer
+        Sentinela Security
+        Linus Git Collaboration
+        Forge DevOps
     Execução real
       depende do runtime
-        descoberta dos custom agents
+        Codex TOML ou Gemini Markdown
         ferramenta de criar agentes
         canal de mensagens
       sem subagentes
@@ -48,19 +62,22 @@ mindmap
         ownership exclusivo
         ACK obrigatório
         contratos versionados
-    Persistência
-      BRAIN.md
+    Persistência e aprendizado
+      BRAIN.md e BRAIN.previous.md
         resumo e checkpoint
+      PROJECT_PLAYBOOK.md
+        práticas candidatas e ativas
       events.jsonl
         journal canônico
       events.json
         leitura estruturada
       memory.sqlite
-        consultas
+        consultas SQL
     Instalação por projeto
-      agentlib sync
-      AGENTS.md gerenciado
-      .codex agents TOML
+      uvx orquestrador install
+      AGENTS.md e GEMINI.md gerenciados
+      .codex agents e config.toml
+      .gemini agents Markdown
       .agents skills
       .agent-library fontes e manifesto
 ```
@@ -69,20 +86,20 @@ mindmap
 
 ```mermaid
 flowchart TD
-    U[Pedido do usuário] --> O[global-orchestrator]
-    O --> C[Recupera contexto\nAGENTS + BRAIN + projeto]
-    C --> R[Define critérios e roteia]
+    U[Pedido do usuário] --> O[global-orchestrator / Atlas]
+    O --> C[Recupera contexto\nAGENTS/GEMINI + BRAIN + PROJECT_PLAYBOOK]
+    C --> R[Define critérios e roteia\nperfil, papéis e skills]
     R --> D{Há delegação\nno runtime?}
     D -- Não --> S[Executa papéis em sequência]
-    D -- Sim --> T[Cria tarefas e reserva caminhos]
+    D -- Sim --> T[Cria tarefas e reserva caminhos\nvia agentlib task]
     T --> A[Especialistas dão ACK]
     A --> K{Contrato compartilhado?}
     K -- Sim --> P[Propõe e aceita\nversão do contrato]
     K -- Não --> E[Executa subtarefas]
     P --> E
-    S --> I[Integra e verifica]
+    S --> I[Integra, revisa e verifica]
     E --> I
-    I --> M[Registra decisão, ação e checkpoint]
+    I --> M[Registra decisão, ação, aprendizado\ne checkpoint em memory Record]
     M --> F[Entrega resultado verificável]
 ```
 

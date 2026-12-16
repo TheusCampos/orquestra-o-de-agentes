@@ -1,98 +1,102 @@
-# Mapa do orquestrador e dos agentes
+# Mapa do orquestrador e dos agentes (v0.8.0)
 
-Data da análise: 12 de novembro de 2026. Escopo: biblioteca `orquestra-o-de-agentes` no estado local atual.
+Data da revisão: 16 de dezembro de 2026. Escopo: biblioteca `orquestra-o-de-agentes` na versão **0.8.0** (18 papéis, 43 skills, 12 regras, 8 perfis e 7 workflows).
 
 ## Conclusão rápida
 
-Este repositório é uma **biblioteca declarativa de orquestração**, não um serviço que deixa dez agentes rodando em segundo plano. Os arquivos em `agents/` definem papéis e contratos; os agentes só existem em uma sessão quando o Codex (ou outro runtime compatível) encontra os arquivos sincronizados e oferece ferramentas de delegação.
+Este repositório é uma **biblioteca declarativa de orquestração**, não um serviço que deixa 18 agentes rodando em segundo plano. Os arquivos em `agents/` definem papéis, personas e contratos; os agentes só existem em uma sessão quando Codex ou Gemini CLI encontram os arquivos sincronizados e oferecem ferramentas de delegação.
 
-O papel principal é `global-orchestrator`. Ele lê contexto e memória, escolhe um perfil, roteia o trabalho, reserva os caminhos de escrita, integra resultados e registra a continuidade. Para tarefas pequenas, ele próprio implementa. Para trabalho transversal, pode abrir até **três especialistas simultâneos**, se o runtime permitir; sem essa capacidade, executa os papéis em sequência.
+O papel principal é `global-orchestrator` (**Atlas**). Ele lê contexto e memória, escolhe um perfil, roteia o trabalho, reserva os caminhos de escrita, integra resultados e registra a continuidade. Para tarefas pequenas, ele próprio implementa. Para trabalho transversal, pode abrir até **três especialistas simultâneos**, se o runtime permitir; sem essa capacidade, executa os papéis em sequência.
 
-Abra o [mapa mental animado](mapa-interativo.html) para explorar as conexões entre orquestrador, subagentes, skills, rules e perfis. O [painel completo](dashboard.html) mostra prompts, fontes, memória e alterações locais. Para renovar o snapshot após modificar a biblioteca, execute `python docs/mapa-orquestrador/build-dashboard-data.py`. Veja também [o mapa Mermaid](mapa-mental.md) e [os fluxos](fluxos.md).
+Abra o [mapa mental interativo](mapa-interativo.html) para explorar as conexões, filtrar por perfil e inspecionar cada papel. O [painel completo](dashboard.html) mostra prompts, skills, regras, perfis, workflows, memória e alterações locais. Ambos utilizam o emblema do painel em [assets/logo-orquestrador.png](assets/logo-orquestrador.png) (PNG 1:1 gerada via Nano Banana). Para renovar o snapshot após modificar a biblioteca, execute `python docs/mapa-orquestrador/build-dashboard-data.py`. Veja também [o mapa Mermaid](mapa-mental.md) e [os fluxos](fluxos.md).
 
 ## O que está definido x o que está em execução
 
 | Camada | Estado observado | Significado |
 | --- | --- | --- |
-| Catálogo | Consulte `python -m agentlib validate` para conferir papéis, skills, regras e perfis da versão instalada. | A validação confere a composição da biblioteca. |
-| Orquestrador | Definido em `agents/orchestrator.md`. | É uma instrução/papel; não é daemon nem scheduler próprio. |
-| Especialistas | Definidos em `agents/*.md`; `architect`, `reviewer` e `security` são read-only. | Só viram agentes runtime após descoberta pelo cliente e delegação explícita. |
-| Paralelismo | Limite configurado de 3 especialistas por perfil e no template Codex. | É um teto, não a garantia de três agentes ativos. |
-| Tarefas ativas | Não há diretório `.work/` nesta raiz. | Não há evidência de tarefas/ownership persistentes em andamento aqui. |
-| Memória | `BRAIN.md` e `memory/events.{jsonl,json,sqlite}` existem. | Há histórico do projeto; o orquestrador deve revalidá-lo no disco antes de agir. |
+| Catálogo (`v0.8.0`) | `python -m agentlib validate` confirma **18 agentes, 43 skills, 12 regras, 8 perfis** (e 7 workflows). | A validação confere a composição completa da biblioteca. |
+| Orquestrador | Definido em `agents/orchestrator.md` (`global-orchestrator`, persona **Atlas**). | É uma instrução/papel; não é daemon nem scheduler próprio. |
+| Especialistas | 17 especialistas em `agents/*.md` (7 `read-only`, 10 `workspace-write`, além do orquestrador). | Só viram agentes runtime após descoberta pelo cliente e delegação explícita. |
+| Paralelismo | Limite configurado de 3 especialistas por perfil e em `.codex/config.toml`. | É um teto, não a garantia de três agentes ativos. |
+| Tarefas ativas | Diretório `.work/tasks/` existe apenas quando há trabalho paralelo persistido. | Ownership exclusivo, ACK e contratos são gravados sob demanda via CLI. |
+| Memória | `BRAIN.md` e `memory/events.{jsonl,json,sqlite}` preservam o histórico do projeto. | O orquestrador revalida fatos antigos no disco antes de agir. |
 
 Importante: a presença de um arquivo em `agents/` ou de um registro JSON **não prova** que um subagente foi criado numa sessão. O próprio protocolo exige mapear o ID runtime real, tarefa, estado e caminhos reservados antes de chamar isso de colaboração paralela.
 
-## Papéis e quando entram
+## Papéis (18 agentes com persona)
 
-| Papel | Quando usar | Permissão | Responsabilidade na prática |
+| Papel (`id`) | Persona | Permissão | Quando usar e responsabilidade |
 | --- | --- | --- | --- |
-| `orchestrator` | Todo pedido de desenvolvimento. | escrita | Descoberta, contrato de entrega, roteamento, integração e memória. |
-| `ceo` | Estratégia e prioridades entre equipes. | somente leitura | Compara opções e define critérios de sucesso sem assumir decisões do usuário. |
-| `product-manager` | Requisitos amplos, jornada e escopo. | somente leitura | Converte objetivo em critérios e ordem de entrega. |
-| `designer` | Novo produto, identidade, redesign ou protótipo. | somente leitura | Define experiência e especificações visuais para implementação. |
-| `architect` | Nova arquitetura, módulos integrados, decisão incompatível ou requisito operacional. | somente leitura | Define limites, decisões e contratos antes da implementação. |
-| `developer` | Feature geral, correção, automação ou refatoração. | escrita | Implementa mudanças funcionais gerais. |
-| `frontend` | Página, componente, formulário, navegação, acessibilidade ou performance de renderização. | escrita | Implementa e verifica a interface. |
-| `backend` | API, autenticação, integração, job, transação ou domínio de servidor. | escrita | Implementa serviço e contrato compatível com consumidores. |
-| `data` | Modelagem, migração, consultas, integridade, backfill ou concorrência no banco. | escrita | Evolui persistência com segurança. |
-| `qa` | Fluxo integrado, regressão, funcionalidade ou teste instável. | escrita | Produz evidência reproduzível dos critérios de aceitação. |
-| `reviewer` | Revisão pedida, contrato alterado ou risco relevante após integração. | somente leitura | Encontra defeitos materiais com evidência. |
-| `security` | Mudança em autenticação, permissão, entrada, segredo ou dado sensível. | somente leitura | Avalia fronteiras de confiança e propõe mitigação. |
-| `devops` | CI/CD, build, ambiente, infraestrutura, release ou incidente operacional autorizado. | escrita | Prepara e diagnostica operação e entrega. |
+| `orchestrator` | Atlas | `workspace-write` | Entrada de qualquer pedido; descoberta, contrato, roteamento, integração e memória. |
+| `ceo` | Helena | `read-only` | Estratégia, posicionamento e trade-offs de negócio entre equipes. |
+| `product-manager` | Íris | `read-only` | Produto novo ou requisitos amplos; converte objetivos em escopo, jornada e critérios. |
+| `researcher` | Farol | `read-only` | Versões, padrões e comparação de alternativas com fontes atuais. |
+| `designer` | Maia | `read-only` | Experiência, sistema visual, assets de imagem/3D e contrato de handoff. |
+| `architect` | Dédalo | `read-only` | Limites, decisões estruturais e contratos antes da implementação. |
+| `developer` | Turing | `workspace-write` | Funcionalidade geral, correção, automação, refatoração e plataformas mobile/desktop. |
+| `frontend` | Pixel | `workspace-write` | UI, componentes, acessibilidade, performance de renderização e verificação no navegador. |
+| `backend` | Nexus | `workspace-write` | APIs, autenticação/autorização, integrações, jobs, transações e domínio no servidor. |
+| `data` | Ada | `workspace-write` | Modelagem, migrações seguras, queries, concorrência e recuperação de banco. |
+| `maintainer` | Curador | `workspace-write` | Dependências, depreciações, dívida técnica e modernização incremental de legado. |
+| `git-collaboration` | Linus | `workspace-write` | Cronologia Git com issues, commits claros, branches, conflitos e PRs em equipe. |
+| `python-specialist` | Serpente | `workspace-write` | Empacotamento, compatibilidade, tipagem e runtime Python quando depende da linguagem. |
+| `typescript-specialist` | Índice | `workspace-write` | Tipos, contratos, módulos e build TypeScript/JavaScript quando depende da linguagem. |
+| `devops` | Forge | `workspace-write` | CI/CD, build, observabilidade, prontidão operacional, ambiente e release autorizada. |
+| `security` | Sentinela | `read-only` | Fronteiras de confiança, autenticação, permissões, entrada, segredos e dados sensíveis. |
+| `qa` | Vega | `workspace-write` | Critérios de aceitação em evidências reproduzíveis, regressão e fluxo integrado. |
+| `reviewer` | Crivo | `read-only` | Revisão independente pós-integração para apontar defeitos materiais com evidência. |
 
-## Como o perfil seleciona os agentes
+## Como os 8 perfis selecionam agentes e skills
 
-O perfil é a composição instalada por `python -m agentlib sync <projeto> --profile <nome>`. Ele não obriga o uso de todos os papéis: disponibiliza a equipe e as skills candidatas; o orquestrador seleciona apenas o necessário.
+O perfil define a composição instalada por `orquestrador install <projeto> --profile <nome>` ou `python -m agentlib sync <projeto> --profile <nome>`. Ele disponibiliza a equipe e as skills candidatas; o orquestrador seleciona apenas o necessário para cada pedido.
 
-| Perfil | Equipe disponível | Uso típico |
-| --- | --- | --- |
-| `general` | orquestrador, CEO, Product Manager, developer, reviewer, qa | Projeto indefinido ou desenvolvimento geral. |
-| `website` | orquestrador, CEO, Product Manager, Designer, frontend, developer, reviewer, qa | Site e interface web. |
-| `fullstack` | orquestrador, CEO, Product Manager, Designer, architect, frontend, backend, data, reviewer, qa, security, devops | Aplicação com UI, serviços, dados e operação. |
-| `api` | orquestrador, Product Manager, backend, data, reviewer, qa, security | API e serviços. |
-| `automation` | orquestrador, Product Manager, developer, reviewer, qa | Automação. |
-| `mobile` | orquestrador, CEO, Product Manager, Designer, architect, developer, reviewer, qa | Aplicação mobile. |
-| `desktop` | orquestrador, CEO, Product Manager, Designer, architect, developer, reviewer, qa | Aplicação desktop. |
+| Perfil | Agentes | Skills | Regras (fixas + cond.) | Uso típico |
+| --- | --- | --- | --- | --- |
+| `office` | 18 | 43 | 10 + 2 | Catálogo completo; padrão para projetos novos via `orquestrador install .`. |
+| `fullstack` | 17 | 33 | 10 + 2 | Aplicação completa com UI, serviços, dados, segurança e operação (sem `developer`). |
+| `general` | 13 | 24 | 8 + 2 | Projeto indefinido ou desenvolvimento geral com dados e DevOps. |
+| `website` | 13 | 23 | 7 + 2 | Site e interface web com Designer, Frontend, Developer e especialistas transversais. |
+| `mobile` | 13 | 23 | 5 + 2 | Aplicação mobile (usa `developer` com skills de plataforma mobile). |
+| `desktop` | 13 | 23 | 5 + 2 | Aplicação desktop (usa `developer` com skills de plataforma desktop). |
+| `api` | 12 | 25 | 9 + 2 | APIs, serviços, persistência e segurança. |
+| `automation` | 10 | 18 | 5 + 2 | Automações e scripts com `developer`, pesquisa, manutenção e qualidade. |
 
-Observação: o perfil `fullstack` não inclui `developer`; a implementação é especializada em frontend/backend/data. Nos demais perfis, essa escolha é mais enxuta.
+Observação: `researcher`, `maintainer`, `git-collaboration`, `python-specialist`, `typescript-specialist`, `reviewer` e `qa` estão presentes em todos os 8 perfis.
 
 ## O caminho até um projeto consumidor
 
-`agentlib sync` transforma a biblioteca em uma instalação por projeto:
+`orquestrador install .` (via `uvx` ou `uv tool`) ou `python -m agentlib sync` transforma a biblioteca em uma instalação por projeto:
 
-1. Lê o perfil e seleciona agentes, skills e regras nos registros.
-2. Copia o protocolo e contratos para `.agent-library/`.
-3. Gera um TOML por papel em `.codex/agents/global-*.toml`.
-4. Copia skills selecionadas para `.agents/skills/` e também para `.agent-library/`.
-5. Insere um bloco gerenciado em `AGENTS.md`, preservando o texto externo.
-6. Inicializa `BRAIN.md` somente se ele ainda não existir e grava um manifesto de hashes.
+1. Lê o perfil (`office` por padrão em novos projetos via `install`) e seleciona agentes, skills e regras nos registros.
+2. Copia o protocolo, contratos e launcher `.agent-library/run_agentlib.py`, além de `registry/agent-identities.json` (`personaName` e `runtimeTargets`).
+3. Gera um arquivo TOML por papel em `.codex/agents/global-*.toml` e configura `.codex/config.toml` (`web_search = "live"`, até 3 threads concorrentes).
+4. Gera definições Markdown em `.gemini/agents/global-*.md` (herdando o modelo ativo da sessão).
+5. Copia skills selecionadas para `.agents/skills/` e `.agent-library/skills/`.
+6. Insere blocos gerenciados independentes em `AGENTS.md` e `GEMINI.md`, preservando o texto externo.
+7. Inicializa `BRAIN.md` e `PROJECT_PLAYBOOK.md` apenas se ausentes e grava os hashes em `.agent-library/manifest.json`.
 
-O adaptador prevê `agents.enabled = true` e `max_concurrent_threads_per_session = 3`, mas uma nova sessão ainda precisa confirmar que o cliente realmente descobriu essa configuração. A sincronização também recusa colisões e arquivos gerenciados editados localmente.
+A sincronização recusa troca silenciosa de perfil no mesmo destino, colisões e arquivos gerenciados editados localmente.
 
-## Como a colaboração deveria acontecer
+## Como a colaboração acontece
 
-1. O orquestrador lê `AGENTS.md`, `BRAIN.md`, checkpoint, perfil e estado real do projeto.
-2. Traduz o pedido em critérios de aceitação e consulta registros para escolher papéis e skills.
-3. Para cada subtarefa paralela, cria uma tarefa em `.work/tasks/<id>.json`, com um único dono por caminho de escrita.
+1. O orquestrador lê `AGENTS.md`/`GEMINI.md`, `BRAIN.md`, `PROJECT_PLAYBOOK.md`, checkpoint, perfil e estado real do projeto.
+2. Traduz o pedido em critérios de aceitação e consulta registros para escolher papéis e skills (incluindo `workspace-skill-routing.json` quando o ambiente oferecer skills extras).
+3. Para subtarefas paralelas, cria tarefas em `.work/tasks/<id>.json`, com um único escritor por caminho.
 4. O agente destinatário confirma ACK, escopo, dependências e ownership.
 5. Para fronteiras compartilhadas, o produtor propõe um contrato versionado; o consumidor precisa aceitá-lo explicitamente antes da execução dependente.
-6. Especialistas devolvem resultado, evidência, riscos e delta de memória. O orquestrador integra, revisa o diff, executa as verificações adequadas e registra decisões/checkpoint.
+6. Especialistas devolvem resultado, evidência, riscos e delta de memória. O orquestrador integra, revisa o diff, executa verificações e registra decisões/checkpoint via `memory Record`.
 
-Os comandos `python -m agentlib task create|ack|transition|transfer|propose-contract|accept-contract` são a camada que materializa essa disciplina. A CLI bloqueia ownership concorrente, transições inválidas e execução sem ACK.
+Os comandos `python -m agentlib task create|ack|transition|transfer|propose-contract|accept-contract|show` (ou via `.agent-library/run_agentlib.py`) materializam essa disciplina, bloqueando ownership concorrente, transições inválidas e execução sem ACK.
 
-## Pontos de atenção encontrados
+## Notas operacionais da v0.8.0
 
-- Há uma divergência de versão histórica: `README.md` descreve a versão 0.4.0, enquanto o `BRAIN.md` ainda traz referências anteriores a 0.3.0. O protocolo já prevê que memória é contexto histórico e precisa ser revalidada; aqui isso é especialmente relevante.
-
-- O repositório tem alterações locais pré-existentes (modificados e não rastreados). Esta análise não as alterou; os novos artefatos estão isolados em `docs/mapa-orquestrador/`.
-
-- O catálogo validou com sucesso, mas esta análise não abriu uma sessão de um projeto consumidor para provar a descoberta runtime dos custom agents. Essa confirmação depende do cliente e da configuração efetivamente carregada.
+- **Instalação portátil:** `pyproject.toml` expõe o comando `orquestrador` para instalação direta em qualquer projeto sem clonar manualmente a biblioteca.
+- **Compatibilidade dual:** Codex recebe modelos explícitos por papel no TOML; Gemini CLI omite override de modelo para manter compatibilidade entre contas e respeitar a seleção ativa da sessão.
+- **Descoberta runtime:** a validação de catálogo (`python -m agentlib validate`) comprova integridade dos arquivos e registros; a descoberta efetiva de subagentes continua dependendo do cliente/sessão onde o projeto for aberto.
 
 ## Evidências consultadas
 
-- `AGENTS.md`, `BRAIN.md`, `agents/protocol.md` e `agents/orchestrator.md`.
-- `registry/agents.json`, `registry/skills.json` e `profiles/*.json`.
-- `agentlib/sync.py`, `agentlib/tasks.py`, `agentlib/memory.py` e `agentlib/__main__.py`.
-- `adapters/codex/README.md` e `adapters/codex/templates/config.toml`.
-- Confirme o catálogo com `python -m agentlib validate`. Consulte também [o roteamento das skills](../skill-routing.md) e [a revisão das rules](../rules-review.md).
+- `VERSION` (`0.8.0`), `pyproject.toml`, `README.md`, `AGENTS.md` e `BRAIN.md`.
+- `registry/agents.json`, `registry/skills.json`, `registry/rules.json`, `registry/workspace-skill-routing.json` e `profiles/*.json`.
+- `workflows/*.md`, `agentlib/__main__.py`, `agentlib/catalog.py`, `agentlib/sync.py`, `agentlib/tasks.py` e `agentlib/memory.py`.
+- Confirme o catálogo com `python -m agentlib validate` e os testes com `python -m unittest discover -s tests`. Consulte também [o roteamento das skills](../skill-routing.md), [a equipe e operação](../equipe-e-operacao.md) e [a revisão das rules](../rules-review.md).
