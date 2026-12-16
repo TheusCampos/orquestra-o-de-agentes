@@ -1,0 +1,28 @@
+name: SQLite Restore Drill
+
+on:
+  schedule:
+    - cron: "23 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sqlite-restore-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    name: Restore isolated SQLite backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Run SQLite restore drill
+        run: python -m unittest discover -s tests -p test_sqlite_restore.py -v
