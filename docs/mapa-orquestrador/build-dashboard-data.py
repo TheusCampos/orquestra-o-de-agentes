@@ -1,7 +1,7 @@
-"""Gera os dados locais consumidos por index.html.
+"""Gera os dados locais consumidos pelo mapa e painel em docs/mapa-orquestrador/.
 
 Execute na raiz da biblioteca ou nesta pasta sempre que agentes, skills, rules,
-perfis, memória ou estado Git forem alterados:
+perfis, workflows, memória ou estado Git forem alterados:
     python docs/mapa-orquestrador/build-dashboard-data.py
 """
 from __future__ import annotations
@@ -80,6 +80,30 @@ def workspace_skills() -> list[dict]:
     return result
 
 
+def workflows_list() -> list[dict]:
+    """Workflows declarativos em workflows/*.md."""
+    folder = ROOT / "workflows"
+    if not folder.is_dir():
+        return []
+    result = []
+    for wf_file in sorted(folder.glob("*.md")):
+        text = read_text(wf_file)
+        description = ""
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped and not stripped.startswith("#"):
+                description = stripped
+                break
+        result.append({
+            "id": wf_file.stem,
+            "name": wf_file.stem,
+            "path": str(wf_file.relative_to(ROOT)).replace("\\", "/"),
+            "description": description or f"Workflow {wf_file.stem}.",
+            "source": text,
+        })
+    return result
+
+
 def main() -> None:
     protocol = read_text(ROOT / "agents" / "protocol.md")
     agents = []
@@ -103,6 +127,9 @@ def main() -> None:
     for item in read_json(ROOT / "registry" / "rules.json"):
         rules.append({**item, "source": read_optional(ROOT / item["path"])})
 
+    external_path = ROOT / "registry" / "external-skills.json"
+    external_skills = read_json(external_path) if external_path.is_file() else []
+
     profiles = [read_json(path) for path in sorted((ROOT / "profiles").glob("*.json"))]
     data = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -112,6 +139,8 @@ def main() -> None:
         "workspaceSkills": workspace_skills(),
         "rules": rules,
         "profiles": profiles,
+        "workflows": workflows_list(),
+        "externalSkills": external_skills,
         "skillRouting": read_json(ROOT / "registry" / "workspace-skill-routing.json"),
         "changes": git_changes(),
         "events": memory_events(),

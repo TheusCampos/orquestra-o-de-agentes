@@ -1,22 +1,560 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Painel conectado à biblioteca de orquestração de agentes."><link rel="icon" href="data:,">
-  <title>Mapa vivo da orquestração</title>
-  <style>
-    :root{--void:#0b1016;--panel:#111a23;--panel2:#0d141c;--line:rgba(190,215,222,.13);--text:#eaf1f2;--muted:#91a4aa;--cyan:#62e6d2;--cyan-bg:rgba(98,230,210,.12);--amber:#f2b85c;--blue:#90b8ff;color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;min-width:320px;background:var(--void);color:var(--text)}button,input{font:inherit}button{color:inherit}.shell{min-height:100vh;padding:22px;background:radial-gradient(circle at 52% -5%,rgba(98,230,210,.095),transparent 35%),linear-gradient(135deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,30px 30px}.top{max-width:1550px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:12px 3px 12px 3px;color:var(--cyan);font-weight:850}.eyebrow{margin:0 0 3px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.top h1{margin:0;font-size:19px;letter-spacing:-.035em}.live{font-size:11px;color:var(--muted);text-align:right}.live b{color:var(--cyan);font-weight:650}.tabs{max-width:1550px;margin:18px auto 12px;display:flex;gap:5px;overflow:auto}.tab{white-space:nowrap;border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 11px;color:var(--muted);font-size:12px;cursor:pointer}.tab:hover,.tab:focus-visible{background:rgba(255,255,255,.05);outline:none}.tab.active{background:var(--cyan-bg);border-color:rgba(98,230,210,.23);color:var(--cyan)}.workspace{max-width:1550px;margin:auto;min-height:720px;display:grid;grid-template-columns:270px minmax(450px,1fr) 305px;gap:12px}.panel{border:1px solid var(--line);border-radius:14px;background:rgba(17,26,35,.92);overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.025),0 18px 50px rgba(0,0,0,.17)}.panel-head{height:55px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:12px;letter-spacing:-.01em}.panel-head span{color:var(--muted);font-size:10px}.search{width:calc(100% - 20px);margin:10px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--panel2);color:var(--text);font-size:12px;outline:none}.search:focus{border-color:rgba(98,230,210,.55)}.list{padding:0 8px 12px;max-height:630px;overflow:auto}.item{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;padding:9px 7px;border:0;border-radius:9px;background:transparent;text-align:left;cursor:pointer}.item:hover,.item:focus-visible{background:rgba(255,255,255,.055);outline:none}.item.active{background:var(--cyan-bg)}.glyph{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.06);color:var(--blue);font-size:10px;font-weight:800}.item.active .glyph{color:var(--cyan);background:rgba(98,230,210,.18)}.item strong,.item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item strong{font-size:12px;font-weight:640}.item small{margin-top:2px;color:var(--muted);font-size:10px}.dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}.dot.read{background:var(--amber)}.main{display:flex;flex-direction:column}.detail{padding:24px;overflow:auto;max-height:665px}.detail h2{margin:4px 0 8px;font-size:29px;line-height:1;letter-spacing:-.055em}.detail p{color:var(--muted);font-size:13px;line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}.chip{border:1px solid var(--line);border-radius:99px;padding:5px 8px;color:var(--muted);font-size:10px}.chip.cyan{color:var(--cyan);border-color:rgba(98,230,210,.24);background:var(--cyan-bg)}.subhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 8px}.subhead h3{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.subhead button{border:0;background:transparent;color:var(--cyan);font-size:11px;cursor:pointer}.source{margin:0;max-height:355px;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:#cad6d9;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;tab-size:2}.source.expanded{max-height:none}.empty{padding:22px 12px;color:var(--muted);font-size:12px;text-align:center}.right{display:flex;flex-direction:column}.summary{padding:16px}.metric{padding:13px 0;border-bottom:1px solid var(--line)}.metric:last-child{border-bottom:0}.metric b{display:block;font-size:23px;letter-spacing:-.06em}.metric span{color:var(--muted);font-size:11px}.notice{margin:0 16px 16px;padding:12px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:11px;line-height:1.5}.notice b{color:var(--text)}.timeline{padding:4px 16px 15px;overflow:auto}.event{padding:10px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.event-meta{color:var(--cyan);font-size:10px;font-weight:650}.event p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.45}.map{position:relative;min-height:205px;margin:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);overflow:hidden}.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(190,215,222,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(190,215,222,.04) 1px,transparent 1px);background-size:30px 30px}.core{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#172b32;border:1px solid rgba(98,230,210,.55);box-shadow:0 0 0 10px rgba(98,230,210,.04),0 0 34px rgba(98,230,210,.12);font-size:11px;font-weight:800;color:var(--cyan)}.core span{display:block;color:var(--muted);font-size:8px;font-weight:500}.orbit{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(98,230,210,.2)}.orbit-node{position:absolute;z-index:2;border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:#16212c;color:var(--text);font-size:9px}.orbit-node:nth-of-type(3){left:12%;top:14%}.orbit-node:nth-of-type(4){right:8%;top:16%}.orbit-node:nth-of-type(5){right:5%;bottom:19%}.orbit-node:nth-of-type(6){left:8%;bottom:16%}.footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.footer b{color:var(--cyan)}.update-row{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.status{color:var(--amber);font-weight:700}.file{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}@media(max-width:1050px){.workspace{grid-template-columns:250px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right .panel-head{grid-column:1/-1}.right .summary,.right .notice{margin:0}.right .timeline{max-height:300px}.map{display:none}}@media(max-width:700px){.shell{padding:12px}.top{align-items:flex-start}.live{max-width:135px}.workspace{grid-template-columns:1fr;min-height:0}.right{display:block;grid-column:auto}.detail{max-height:none}.list{max-height:260px}.top h1{font-size:16px}.tabs{margin-top:12px}.source{max-height:280px}}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel completo do catálogo da biblioteca de orquestração: agentes, skills, rules, perfis, workflows e memória.">
+  <link rel="icon" type="image/png" href="assets/logo-orquestrador.png">
+  <title>Painel de catálogo · Orquestração de Agentes</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell"><header class="top"><div class="brand"><div class="mark">A/</div><div><p class="eyebrow">Biblioteca global · dados gerados localmente</p><h1>Mapa vivo da orquestração</h1></div></div><div class="live"><a href="mapa-interativo.html">Mapa mental animado ↗</a> · <span id="live"></span></div></header><nav class="tabs" id="tabs" aria-label="Seções do painel"></nav><section class="workspace"><aside class="panel"><div class="panel-head"><h2 id="listTitle">Agentes</h2><span id="listCount"></span></div><input class="search" id="search" type="search" placeholder="Filtrar lista…"><div class="list" id="list"></div></aside><section class="panel main"><article class="detail" id="detail"></article><footer class="footer">Fonte: <b id="sourcePath">registry + arquivos locais</b> · Para atualizar os dados, execute <b>python docs/mapa-orquestrador/build-dashboard-data.py</b></footer></section><aside class="panel right"><div class="panel-head"><h2>Estado conectado</h2><span id="generated"></span></div><div id="side"></div></aside></section></main>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img class="brand-logo" src="assets/logo-orquestrador.png" alt="Logo da Central de Orquestração" width="40" height="40"></div>
+        <div>
+          <p class="eyebrow" id="versionEyebrow">Biblioteca global</p>
+          <h1>Painel de Catálogo</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="meta-pill" id="liveSummary"><span class="pulse-dot"></span>Carregando…</span>
+        <nav class="nav-switch" aria-label="Alternar visualização">
+          <a class="nav-link" href="mapa-interativo.html">Mapa interativo</a>
+          <a class="nav-link active" href="dashboard.html" aria-current="page">Painel de catálogo</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dash-shell">
+      <nav class="tab-strip" id="tabs" aria-label="Categorias do catálogo"></nav>
+
+      <section class="dash-grid" aria-label="Explorador do catálogo">
+        <aside class="panel" aria-label="Lista de itens">
+          <div class="panel-head">
+            <h2 id="listTitle">Agentes</h2>
+            <span class="sub" id="listCount">0/0</span>
+          </div>
+          <div class="list-controls">
+            <input class="input" id="search" type="search" placeholder="Filtrar por nome, persona ou texto…" aria-label="Filtrar lista">
+            <div class="subfilters" id="subfilters"></div>
+          </div>
+          <div class="item-list" id="list"></div>
+        </aside>
+
+        <section class="panel" aria-label="Detalhes do item">
+          <article class="detail-scroll" id="detail"></article>
+          <footer class="inspector-foot">
+            <span>Fonte: <code id="sourcePath">registry/*.json</code></span>
+            <span>Renovar snapshot: <code>python docs/mapa-orquestrador/build-dashboard-data.py</code></span>
+          </footer>
+        </section>
+
+        <aside class="panel" aria-label="Resumo da biblioteca e eventos">
+          <div class="panel-head">
+            <h2>Estado conectado</h2>
+            <span class="sub" id="snapshotDate">snapshot local</span>
+          </div>
+          <div class="side-metrics" id="sideMetrics"></div>
+          <div class="side-install">
+            <p class="eyebrow">Instalação portátil (uvx)</p>
+            <div class="cmd-box" style="margin:6px 0 0;">
+              <code id="installCmd">uvx --from git+https://github.com/TheusCampos/orquestra-o-de-agentes.git@main orquestrador install .</code>
+              <button type="button" class="btn btn-sm" id="copyInstallBtn">Copiar</button>
+            </div>
+          </div>
+          <div class="panel-head">
+            <h2>Eventos recentes</h2>
+            <span class="sub" id="eventsCount">0</span>
+          </div>
+          <div class="timeline" id="eventsTimeline"></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
   <script src="dashboard-data.js"></script>
   <script>
-    const D=window.ORCHESTRATOR_DATA,$=s=>document.querySelector(s);let tab='agents',selected='orchestrator',query='';const symbol=n=>(n||'?').split('-').map(x=>x[0]).join('').slice(0,2).toUpperCase(),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tabs=[['agents','Agentes'],['skills','Skills'],['rules','Rules'],['profiles','Perfis'],['updates','Atualizações']];
-    function renderTabs(){$('#tabs').innerHTML=tabs.map(([id,label])=>`<button class="tab ${tab===id?'active':''}" data-tab="${id}">${label}</button>`).join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;selected=tab==='agents'?'orchestrator':'';query='';$('#search').value='';render()})}function collection(){return tab==='agents'?D.agents:tab==='skills'?[...(D.workspaceSkills||[]),...D.skills]:tab==='rules'?D.rules:tab==='profiles'?D.profiles:D.changes}function label(){return {agents:'Agentes e subagentes',skills:'Skills disponíveis',rules:'Rules disponíveis',profiles:'Perfis de instalação',updates:'Atualizações locais'}[tab]}function itemName(x){return tab==='updates'?x.path:(x.name||x.id)}
-    function renderList(){const all=collection(),filtered=all.filter(x=>itemName(x).toLowerCase().includes(query.toLowerCase()));$('#listTitle').textContent=label();$('#listCount').textContent=`${filtered.length}/${all.length}`;$('#list').innerHTML=filtered.length?filtered.map(x=>{const id=tab==='updates'?x.path:x.id,read=x.sandbox==='read-only';return `<button class="item ${selected===id?'active':''}" data-id="${esc(id)}"><span class="glyph">${tab==='updates'?esc(x.status):symbol(x.name||x.id)}</span><span><strong>${esc(itemName(x))}</strong><small>${esc(tab==='agents'?x.name:tab==='updates'?x.status:(x.description||x.id))}</small></span>${tab==='agents'?`<i class="dot ${read?'read':''}"></i>`:''}</button>`}).join(''):'<p class="empty">Nenhum item encontrado.</p>';$('#list').querySelectorAll('.item').forEach(b=>b.onclick=()=>{selected=b.dataset.id;renderDetail();renderList()})}function code(title,source){return `<div class="subhead"><h3>${title}</h3><button class="expand">Expandir</button></div><pre class="source">${esc(source||'Fonte não encontrada.')}</pre>`}
-    function renderDetail(){let html='';if(tab==='agents'){const a=D.agents.find(x=>x.id===selected)||D.agents[0];html=`<p class="eyebrow">${a.id==='orchestrator'?'Papel principal':'Subagente especialista'}</p><h2>${esc(a.name)}</h2><p>${esc(a.description)}</p><div class="chips"><span class="chip cyan">${esc(a.sandbox)}</span>${a.preferredSkills.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${code('Prompt efetivo enviado ao runtime',a.runtimePrompt)}${code('Contrato de papel — fonte',a.roleSource)}`;$('#sourcePath').textContent=a.path}else if(tab==='skills'){const x=collection().find(x=>x.id===selected)||collection()[0];html=`<p class="eyebrow">${x.origin==='workspace'?'Skill disponível no ambiente':'Skill da biblioteca'}</p><h2>${esc(x.name)}</h2><p>${esc(x.description)}</p><div class="chips"><span class="chip cyan">origem: ${esc(x.origin)}</span><span class="chip">versão: ${esc(x.version)}</span></div>${code('Procedimento SKILL.md',x.source)}`;$('#sourcePath').textContent=x.path}else if(tab==='rules'){const x=D.rules.find(x=>x.id===selected)||D.rules[0];html=`<p class="eyebrow">Regra aplicável</p><h2>${esc(x.name)}</h2><p>${esc(x.description||'Regra de execução e qualidade da biblioteca.')}</p>${code('Fonte da rule',x.source)}`;$('#sourcePath').textContent=x.path}else if(tab==='profiles'){const x=D.profiles.find(x=>x.id===selected)||D.profiles[0];html=`<p class="eyebrow">Perfil de instalação</p><h2>${esc(x.id)}</h2><p>${esc(x.description)}</p><div class="chips"><span class="chip cyan">até ${x.maxConcurrentSpecialists} especialistas</span><span class="chip">${x.skills.length} skills</span><span class="chip">${x.rules.length+x.conditionalRules.length} rules</span></div>${code('Composição do perfil',JSON.stringify(x,null,2))}`;$('#sourcePath').textContent=`profiles/${x.id}.json`}else{const x=D.changes.find(x=>x.path===selected)||D.changes[0];html=x?`<p class="eyebrow">Alteração detectada pelo Git</p><h2>${esc(x.path)}</h2><p>Estado atual: <b>${esc(x.status)}</b>. Esta lista é gerada do estado de trabalho local no momento em que o painel é atualizado.</p><div class="chips"><span class="chip cyan">${esc(x.status)}</span></div>`:'<p class="eyebrow">Estado Git</p><h2>Sem alterações locais</h2><p>O gerador não encontrou arquivos modificados ou não rastreados.</p>';$('#sourcePath').textContent='git status --short'}$('#detail').innerHTML=html;$('#detail').querySelectorAll('.expand').forEach(b=>b.onclick=()=>{const pre=b.parentElement.nextElementSibling;pre.classList.toggle('expanded');b.textContent=pre.classList.contains('expanded')?'Recolher':'Expandir'})}
-    function renderSide(){const recent=D.events.slice(0,5);$('#side').innerHTML=`<div class="summary"><div class="metric"><b>${D.agents.length}</b><span>papéis: 1 orquestrador + ${D.agents.length-1} subagentes</span></div><div class="metric"><b>${D.skills.length}</b><span>skills da biblioteca por perfil</span></div><div class="metric"><b>${(D.workspaceSkills||[]).length}</b><span>skills extras descobertas no ambiente</span></div><div class="metric"><b>${D.rules.length}</b><span>rules carregáveis por perfil</span></div></div><div class="map"><div class="orbit"></div><div class="core">ORQUESTRADOR<span>roteia e integra</span></div><i class="orbit-node">Arquitetura</i><i class="orbit-node">Frontend</i><i class="orbit-node">Dados</i><i class="orbit-node">QA + revisão</i></div><p class="notice"><b>Atualização real:</b> o painel lê um snapshot gerado dos arquivos da biblioteca e do ambiente. Rode o comando no rodapé após qualquer modificação para renovar prompts, skills, rules, perfis, Git e memória.</p><div class="panel-head"><h2>Eventos recentes</h2><span>${recent.length}</span></div><div class="timeline">${recent.map(e=>`<div class="event"><div class="event-meta">${esc(e.kind)} · ${esc(e.actor)}</div><p>${esc(e.content)}</p></div>`).join('')||'<p class="empty">Sem eventos registrados.</p>'}</div>`}function render(){renderTabs();renderList();renderDetail();renderSide()}$('#search').oninput=e=>{query=e.target.value;renderList()};$('#live').innerHTML=`<b>●</b> ${D.version||'sem versão'} · snapshot ${new Date(D.generatedAt).toLocaleString('pt-BR')}`;$('#generated').textContent='snapshot local';render();
+    const D = window.ORCHESTRATOR_DATA || { agents: [], skills: [], workspaceSkills: [], rules: [], profiles: [], workflows: [], changes: [], events: [] };
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const TABS = [
+      { id: 'agents', label: 'Agentes', count: () => D.agents.length },
+      { id: 'skills', label: 'Skills', count: () => D.skills.length + (D.workspaceSkills || []).length },
+      { id: 'rules', label: 'Rules', count: () => D.rules.length },
+      { id: 'profiles', label: 'Perfis', count: () => D.profiles.length },
+      { id: 'workflows', label: 'Workflows', count: () => (D.workflows || []).length },
+      { id: 'updates', label: 'Memória & Git', count: () => (D.changes || []).length + (D.events || []).length }
+    ];
+
+    const SUBFILTERS = {
+      agents: [['all', 'Todos'], ['workspace-write', 'Escrita'], ['read-only', 'Read-only']],
+      skills: [['all', 'Todas'], ['library', 'Biblioteca'], ['workspace', 'Ambiente']],
+      updates: [['all', 'Tudo'], ['git', 'Alterações Git'], ['memory', 'Eventos memória']]
+    };
+
+    const state = {
+      tab: 'agents',
+      selected: 'orchestrator',
+      subfilter: 'all',
+      query: ''
+    };
+
+    function parseHash() {
+      const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (!hash) return;
+      const [tab, ...rest] = hash.split('/');
+      if (TABS.some((t) => t.id === tab)) {
+        state.tab = tab;
+        state.subfilter = 'all';
+        const id = rest.join('/');
+        if (id) state.selected = id;
+        else state.selected = defaultSelected(tab);
+      }
+    }
+
+    function defaultSelected(tab) {
+      const items = collection(tab, 'all');
+      if (tab === 'agents' && items.some((a) => a.id === 'orchestrator')) return 'orchestrator';
+      if (tab === 'profiles' && items.some((p) => p.id === 'office')) return 'office';
+      return items[0] ? itemId(items[0], tab) : '';
+    }
+
+    function collection(tab = state.tab, sub = state.subfilter) {
+      if (tab === 'agents') {
+        return sub === 'all' ? D.agents : D.agents.filter((a) => a.sandbox === sub);
+      }
+      if (tab === 'skills') {
+        const lib = D.skills.map((s) => ({ ...s, _origin: 'library' }));
+        const ws = (D.workspaceSkills || []).map((s) => ({ ...s, _origin: 'workspace' }));
+        if (sub === 'library') return lib;
+        if (sub === 'workspace') return ws;
+        return [...lib, ...ws];
+      }
+      if (tab === 'rules') return D.rules;
+      if (tab === 'profiles') return D.profiles;
+      if (tab === 'workflows') return D.workflows || [];
+      const git = (D.changes || []).map((c) => ({ ...c, _kind: 'git', id: `git:${c.path}` }));
+      const mem = (D.events || []).map((e, i) => ({ ...e, _kind: 'memory', id: `mem:${e.id || i}` }));
+      if (sub === 'git') return git;
+      if (sub === 'memory') return mem;
+      return [...git, ...mem];
+    }
+
+    function itemId(x, tab = state.tab) {
+      return x.id || x.path || x.name;
+    }
+
+    function itemTitle(x, tab = state.tab) {
+      if (tab === 'agents') return `${x.personaName || x.id} · ${x.id}`;
+      if (tab === 'updates') return x._kind === 'git' ? x.path : `${x.kind || 'evento'} · ${x.actor || 'orchestrator'}`;
+      return x.name || x.id;
+    }
+
+    function itemSubtitle(x, tab = state.tab) {
+      if (tab === 'agents') return x.name;
+      if (tab === 'skills') return x._origin === 'workspace' ? 'Skill local do ambiente' : (x.description || x.path);
+      if (tab === 'profiles') return `${x.agents.length} agentes · ${x.skills.length} skills`;
+      if (tab === 'updates') return x._kind === 'git' ? `Git (${x.status})` : (x.content || '');
+      return x.description || x.path || '';
+    }
+
+    function glyph(x, tab = state.tab) {
+      if (tab === 'agents') return (x.personaName || x.id).slice(0, 2).toUpperCase();
+      if (tab === 'updates') return x._kind === 'git' ? (x.status || 'GT').slice(0, 2) : 'EV';
+      return (x.name || x.id || '?').replace(/^global-/, '').slice(0, 2).toUpperCase();
+    }
+
+    function splitDescription(desc) {
+      const text = String(desc || '');
+      const idx = text.indexOf(' Ativar:');
+      if (idx === -1) return { mission: text, trigger: '' };
+      return {
+        mission: text.slice(0, idx).trim(),
+        trigger: text.slice(idx + ' Ativar:'.length).trim()
+      };
+    }
+
+    function renderTabs() {
+      $('#tabs').innerHTML = TABS.map((t) => `
+        <button type="button" class="tab-btn ${state.tab === t.id ? 'active' : ''}" data-tab="${t.id}">
+          <span>${esc(t.label)}</span>
+          <span class="tab-count">${t.count()}</span>
+        </button>
+      `).join('');
+
+      $('#tabs').querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          state.subfilter = 'all';
+          state.query = '';
+          $('#search').value = '';
+          state.selected = defaultSelected(state.tab);
+          history.replaceState(null, '', `#${state.tab}/${encodeURIComponent(state.selected)}`);
+          renderAll();
+        });
+      });
+    }
+
+    function renderSubfilters() {
+      const opts = SUBFILTERS[state.tab];
+      if (!opts) {
+        $('#subfilters').innerHTML = '';
+        return;
+      }
+      $('#subfilters').innerHTML = opts.map(([id, label]) => `
+        <button type="button" class="btn btn-sm ${state.subfilter === id ? 'active' : ''}" data-sub="${id}">${label}</button>
+      `).join('');
+
+      $('#subfilters').querySelectorAll('[data-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.subfilter = btn.dataset.sub;
+          const items = collection();
+          if (!items.some((x) => itemId(x) === state.selected)) {
+            state.selected = items[0] ? itemId(items[0]) : '';
+          }
+          renderList();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderList() {
+      const all = collection();
+      const q = state.query.trim().toLowerCase();
+      const filtered = all.filter((x) => {
+        if (!q) return true;
+        return [itemId(x), itemTitle(x), itemSubtitle(x), x.description, x.personaName, x.content]
+          .some((v) => String(v || '').toLowerCase().includes(q));
+      });
+
+      const tabObj = TABS.find((t) => t.id === state.tab);
+      $('#listTitle').textContent = tabObj ? tabObj.label : 'Itens';
+      $('#listCount').textContent = `${filtered.length}/${all.length}`;
+
+      if (!filtered.length) {
+        $('#list').innerHTML = '<p class="empty-state">Nenhum item encontrado para este filtro.</p>';
+        return;
+      }
+
+      $('#list').innerHTML = filtered.map((x) => {
+        const id = itemId(x);
+        const active = state.selected === id;
+        const isRead = x.sandbox === 'read-only';
+        return `
+          <button type="button" class="list-item ${active ? 'active' : ''}" data-id="${esc(id)}">
+            <span class="item-glyph ${isRead ? 'read' : ''}">${esc(glyph(x))}</span>
+            <span>
+              <strong>${esc(itemTitle(x))}</strong>
+              <small>${esc(itemSubtitle(x))}</small>
+            </span>
+            ${state.tab === 'agents' ? `<span class="node-perm" style="${isRead ? 'background:var(--signal-read);' : ''}"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      $('#list').querySelectorAll('[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selected = btn.dataset.id;
+          history.replaceState(null, '', `#${state.tab}/${encodeURIComponent(state.selected)}`);
+          renderList();
+          renderDetail();
+        });
+      });
+    }
+
+    function codeSection(title, source, uid) {
+      return `
+        <div class="code-block-head">
+          <h3>${esc(title)}</h3>
+          <div class="code-actions">
+            <button type="button" class="btn btn-sm" data-copy="${esc(uid)}">Copiar</button>
+            <button type="button" class="btn btn-sm" data-expand="${esc(uid)}">Expandir</button>
+          </div>
+        </div>
+        <pre class="code-pre" id="pre-${esc(uid)}">${esc(source || 'Fonte não encontrada.')}</pre>
+      `;
+    }
+
+    function wireCodeBlocks(container, rawMap) {
+      container.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = rawMap[btn.dataset.copy] || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copiado ✓';
+            setTimeout(() => { btn.textContent = 'Copiar'; }, 1400);
+          } catch {}
+        });
+      });
+      container.querySelectorAll('[data-expand]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pre = container.querySelector(`#pre-${CSS.escape(btn.dataset.expand)}`);
+          if (!pre) return;
+          pre.classList.toggle('expanded');
+          btn.textContent = pre.classList.contains('expanded') ? 'Recolher' : 'Expandir';
+        });
+      });
+    }
+
+    function renderDetail() {
+      const detail = $('#detail');
+      const rawMap = {};
+      let html = '';
+
+      if (state.tab === 'agents') {
+        const a = D.agents.find((x) => x.id === state.selected) || D.agents[0];
+        if (!a) return;
+        const { mission, trigger } = splitDescription(a.description);
+        const route = (D.skillRouting && D.skillRouting.agents && D.skillRouting.agents[a.id]) || [];
+        const profs = D.profiles.filter((p) => p.agents.includes(a.id));
+        const isRead = a.sandbox === 'read-only';
+
+        rawMap.runtime = a.runtimePrompt || '';
+        rawMap.role = a.roleSource || '';
+
+        html = `
+          <p class="eyebrow">${a.id === 'orchestrator' ? 'Papel central · Maestro' : 'Subagente especialista'}</p>
+          <h2 class="detail-title">${esc(a.personaName || a.id)} — ${esc(a.id)}</h2>
+          <p class="inspector-subtitle">${esc(a.name)} · ${esc(a.path)}</p>
+          <div class="pill-list" style="margin:12px 0;">
+            <span class="badge ${a.id === 'orchestrator' ? 'maestro' : (isRead ? 'read' : 'write')}">${esc(a.sandbox)}</span>
+            <span class="badge">${esc(a.model || 'herdado')}</span>
+            <span class="badge">raciocínio: ${esc(a.modelReasoningEffort || 'medium')}</span>
+          </div>
+          <p class="detail-desc">${esc(mission)}</p>
+          ${trigger ? `<div class="trigger-box"><strong>Quando ativar:</strong> ${esc(trigger)}</div>` : ''}
+
+          <h3 class="section-label">Perfis que incluem (${profs.length})</h3>
+          <div class="pill-list">
+            ${profs.map((p) => `<a class="pill" href="#profiles/${encodeURIComponent(p.id)}">${esc(p.id)}</a>`).join('')}
+          </div>
+
+          <h3 class="section-label">Skills da biblioteca (${(a.preferredSkills || []).length})</h3>
+          <div class="pill-list">
+            ${(a.preferredSkills || []).map((s) => `<a class="pill" href="#skills/${encodeURIComponent(s)}">${esc(s)}</a>`).join('') || '<span class="pill">Nenhuma</span>'}
+          </div>
+
+          <h3 class="section-label">Skills do ambiente elegíveis (${route.length})</h3>
+          <div class="pill-list">
+            ${route.map((s) => `<a class="pill" href="#skills/${encodeURIComponent('workspace:' + s)}">${esc(s)}</a>`).join('') || '<span class="pill">Nenhuma mapeada</span>'}
+          </div>
+
+          ${codeSection('Prompt efetivo enviado ao runtime', a.runtimePrompt, 'runtime')}
+          ${codeSection('Contrato de papel — fonte', a.roleSource, 'role')}
+        `;
+        $('#sourcePath').textContent = a.path;
+      } else if (state.tab === 'skills') {
+        const items = collection('skills', 'all');
+        const x = items.find((item) => item.id === state.selected) || items[0];
+        if (!x) return;
+        const isWorkspace = x._origin === 'workspace';
+        const usedBy = isWorkspace
+          ? D.agents.filter((a) => ((D.skillRouting && D.skillRouting.agents && D.skillRouting.agents[a.id]) || []).includes(x.name))
+          : D.agents.filter((a) => (a.preferredSkills || []).includes(x.id));
+        const inProfiles = isWorkspace ? [] : D.profiles.filter((p) => p.skills.includes(x.id));
+
+        rawMap.skill = x.source || '';
+        html = `
+          <p class="eyebrow">${isWorkspace ? 'Skill local do ambiente' : 'Skill da biblioteca'}</p>
+          <h2 class="detail-title">${esc(x.name)}</h2>
+          <p class="inspector-subtitle">${esc(x.path)}</p>
+          <div class="pill-list" style="margin:12px 0;">
+            <span class="badge ${isWorkspace ? 'read' : 'maestro'}">origem: ${esc(x.origin || x._origin)}</span>
+            <span class="badge">versão: ${esc(x.version || '1.0.0')}</span>
+          </div>
+          <p class="detail-desc">${esc(x.description)}</p>
+
+          <h3 class="section-label">Papéis associados (${usedBy.length})</h3>
+          <div class="pill-list">
+            ${usedBy.map((a) => `<a class="pill" href="#agents/${encodeURIComponent(a.id)}">${esc(a.personaName || a.id)} (${esc(a.id)})</a>`).join('') || '<span class="pill">Uso sob demanda</span>'}
+          </div>
+
+          ${!isWorkspace ? `
+            <h3 class="section-label">Perfis que instalam (${inProfiles.length})</h3>
+            <div class="pill-list">
+              ${inProfiles.map((p) => `<a class="pill" href="#profiles/${encodeURIComponent(p.id)}">${esc(p.id)}</a>`).join('') || '<span class="pill">Nenhum</span>'}
+            </div>
+          ` : ''}
+
+          ${codeSection('Procedimento SKILL.md', x.source, 'skill')}
+        `;
+        $('#sourcePath').textContent = x.path;
+      } else if (state.tab === 'rules') {
+        const x = D.rules.find((r) => r.id === state.selected) || D.rules[0];
+        if (!x) return;
+        const inProfiles = D.profiles.filter((p) => (p.rules || []).includes(x.id) || (p.conditionalRules || []).includes(x.id));
+        rawMap.rule = x.source || '';
+        html = `
+          <p class="eyebrow">Regra aplicável</p>
+          <h2 class="detail-title">${esc(x.name || x.id)}</h2>
+          <p class="inspector-subtitle">${esc(x.path)}</p>
+          <p class="detail-desc">${esc(x.description || 'Regra de execução e qualidade da biblioteca.')}</p>
+          <h3 class="section-label">Perfis que carregam (${inProfiles.length})</h3>
+          <div class="pill-list">
+            ${inProfiles.map((p) => {
+              const cond = (p.conditionalRules || []).includes(x.id);
+              return `<a class="pill" href="#profiles/${encodeURIComponent(p.id)}">${esc(p.id)}${cond ? ' (condicional)' : ''}</a>`;
+            }).join('')}
+          </div>
+          ${codeSection('Fonte da rule', x.source, 'rule')}
+        `;
+        $('#sourcePath').textContent = x.path;
+      } else if (state.tab === 'profiles') {
+        const x = D.profiles.find((p) => p.id === state.selected) || D.profiles[0];
+        if (!x) return;
+        const installCmd = `uvx --from git+https://github.com/TheusCampos/orquestra-o-de-agentes.git@main orquestrador install . --profile ${x.id}`;
+        const syncCmd = `python -m agentlib sync .\\meu-projeto --profile ${x.id}`;
+        rawMap.installCmd = installCmd;
+        rawMap.syncCmd = syncCmd;
+        rawMap.profileJson = JSON.stringify(x, null, 2);
+
+        html = `
+          <p class="eyebrow">Perfil de instalação</p>
+          <h2 class="detail-title">${esc(x.id)}</h2>
+          <p class="detail-desc">${esc(x.description)}</p>
+          <div class="pill-list" style="margin:12px 0;">
+            <span class="badge maestro">${x.agents.length} agentes</span>
+            <span class="badge write">${x.skills.length} skills</span>
+            <span class="badge">${x.rules.length} + ${(x.conditionalRules || []).length} rules</span>
+            <span class="badge">até ${x.maxConcurrentSpecialists} paralelos</span>
+          </div>
+
+          <div class="cmd-box">
+            <code>${esc(installCmd)}</code>
+            <button type="button" class="btn btn-sm" data-copy="installCmd">Copiar</button>
+          </div>
+          <div class="cmd-box">
+            <code>${esc(syncCmd)}</code>
+            <button type="button" class="btn btn-sm" data-copy="syncCmd">Copiar</button>
+          </div>
+
+          <h3 class="section-label">Agentes incluídos (${x.agents.length})</h3>
+          <div class="pill-list">
+            ${x.agents.map((id) => {
+              const ag = D.agents.find((a) => a.id === id);
+              return `<a class="pill" href="#agents/${encodeURIComponent(id)}">${esc(ag?.personaName || id)} (${esc(id)})</a>`;
+            }).join('')}
+          </div>
+
+          <h3 class="section-label">Skills incluídas (${x.skills.length})</h3>
+          <div class="pill-list">
+            ${x.skills.map((s) => `<a class="pill" href="#skills/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}
+          </div>
+
+          <h3 class="section-label">Rules (${x.rules.length} fixas + ${(x.conditionalRules || []).length} condicionais)</h3>
+          <div class="pill-list">
+            ${x.rules.map((r) => `<a class="pill" href="#rules/${encodeURIComponent(r)}">${esc(r)}</a>`).join('')}
+            ${(x.conditionalRules || []).map((r) => `<a class="pill" href="#rules/${encodeURIComponent(r)}">${esc(r)} (condicional)</a>`).join('')}
+          </div>
+
+          ${codeSection('Composição JSON do perfil', rawMap.profileJson, 'profileJson')}
+        `;
+        $('#sourcePath').textContent = `profiles/${x.id}.json`;
+      } else if (state.tab === 'workflows') {
+        const wfs = D.workflows || [];
+        const x = wfs.find((w) => w.id === state.selected) || wfs[0];
+        if (!x) return;
+        rawMap.wf = x.source || '';
+        html = `
+          <p class="eyebrow">Workflow operacional</p>
+          <h2 class="detail-title">${esc(x.name)}</h2>
+          <p class="inspector-subtitle">${esc(x.path)}</p>
+          <p class="detail-desc">${esc(x.description)}</p>
+          ${codeSection('Definição do workflow', x.source, 'wf')}
+        `;
+        $('#sourcePath').textContent = x.path;
+      } else {
+        const items = collection('updates', 'all');
+        const x = items.find((item) => itemId(item) === state.selected) || items[0];
+        if (!x) {
+          html = `<p class="eyebrow">Estado local</p><h2 class="detail-title">Repositório limpo</h2><p class="detail-desc">Nenhuma alteração pendente no Git e nenhum evento recente no snapshot.</p>`;
+          $('#sourcePath').textContent = 'git status --short';
+        } else if (x._kind === 'git') {
+          html = `
+            <p class="eyebrow">Alteração detectada pelo Git</p>
+            <h2 class="detail-title">${esc(x.path)}</h2>
+            <div class="pill-list" style="margin:12px 0;"><span class="badge read">status: ${esc(x.status)}</span></div>
+            <p class="detail-desc">Lista capturada pelo gerador no momento do snapshot local.</p>
+          `;
+          $('#sourcePath').textContent = 'git status --short';
+        } else {
+          rawMap.ev = JSON.stringify(x, null, 2);
+          html = `
+            <p class="eyebrow">Evento de memória persistente</p>
+            <h2 class="detail-title">${esc(x.kind || 'evento')} · ${esc(x.actor || 'orchestrator')}</h2>
+            <p class="inspector-subtitle">${esc(x.id)} · ${esc(x.timestampUtc)}</p>
+            <div class="pill-list" style="margin:12px 0;">
+              <span class="badge maestro">${esc(x.kind)}</span>
+              <span class="badge">confiança: ${esc(x.confidence || 'reported')}</span>
+            </div>
+            <p class="detail-desc">${esc(x.content)}</p>
+            ${codeSection('Registro do evento', rawMap.ev, 'ev')}
+          `;
+          $('#sourcePath').textContent = 'memory/events.jsonl';
+        }
+      }
+
+      detail.innerHTML = html;
+      wireCodeBlocks(detail, rawMap);
+    }
+
+    function renderSide() {
+      const wsCount = (D.workspaceSkills || []).length;
+      const wfCount = (D.workflows || []).length;
+      $('#sideMetrics').innerHTML = `
+        <div class="metric-cell"><b>${D.agents.length}</b><span>papéis com persona</span></div>
+        <div class="metric-cell"><b>${D.skills.length}</b><span>skills da biblioteca</span></div>
+        <div class="metric-cell"><b>${wsCount}</b><span>skills do ambiente</span></div>
+        <div class="metric-cell"><b>${D.rules.length}</b><span>rules catalogadas</span></div>
+        <div class="metric-cell"><b>${D.profiles.length}</b><span>perfis de instalação</span></div>
+        <div class="metric-cell"><b>${wfCount}</b><span>workflows operacionais</span></div>
+      `;
+
+      const recent = (D.events || []).slice(0, 6);
+      $('#eventsCount').textContent = String(recent.length);
+      $('#eventsTimeline').innerHTML = recent.map((e) => `
+        <div class="event-item">
+          <div class="event-meta"><span>${esc(e.kind)} · ${esc(e.actor)}</span><span>${esc((e.timestampUtc || '').slice(0, 10))}</span></div>
+          <p>${esc(e.content)}</p>
+        </div>
+      `).join('') || '<p class="empty-state">Sem eventos registrados.</p>';
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderSubfilters();
+      renderList();
+      renderDetail();
+      renderSide();
+    }
+
+    $('#search').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderList();
+    });
+
+    $('#copyInstallBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('#installCmd').textContent);
+        $('#copyInstallBtn').textContent = 'Copiado ✓';
+        setTimeout(() => { $('#copyInstallBtn').textContent = 'Copiar'; }, 1400);
+      } catch {}
+    });
+
+    window.addEventListener('hashchange', () => {
+      parseHash();
+      renderAll();
+    });
+
+    $('#versionEyebrow').textContent = `Biblioteca global · v${D.version || '0.8.0'}`;
+    $('#liveSummary').innerHTML = `<span class="pulse-dot"></span>v${esc(D.version || '0.8.0')} · ${D.agents.length} agentes · ${D.skills.length} skills`;
+    $('#snapshotDate').textContent = new Date(D.generatedAt).toLocaleString('pt-BR');
+
+    parseHash();
+    renderAll();
   </script>
 </body>
 </html>

@@ -4,12 +4,22 @@
 
 As rules de `engineering`, `quality` e `permissions` eram curtas, mas repetiam partes do protocolo; foram reduzidas a princípios que valem para qualquer tarefa. `web` misturava direção visual, teste no navegador e detalhes de framework; ficou restrita a invariantes da experiência web. As rules de API, dados, Python e TypeScript já são específicas e compactas. A rule LGPD contém afirmações legais e técnicas prescritivas; deve receber uma revisão jurídica/técnica própria antes de ser alterada ou aplicada como checklist universal.
 
-## Rules adicionadas
+## Catálogo atual de 12 rules
 
-| Rule | Onde entra | Motivo |
+| Rule | Arquivo | Escopo e papel |
 | --- | --- | --- |
-| `learning` | Todos os perfis | Mantém aprendizado local com evidência, promoção e correção de práticas. |
-| `operability` | API e fullstack | Exige diagnóstico e recuperação para mudanças em serviços, jobs e releases. |
+| `engineering` | `rules/core/engineering.md` | Princípios de implementação e preservação do projeto (todos os perfis). |
+| `quality` | `rules/core/quality.md` | Critérios de qualidade, verificação e conclusão (todos os perfis). |
+| `learning` | `rules/core/learning.md` | Aprender com evidências e manter práticas locais revisáveis em `PROJECT_PLAYBOOK.md` (todos os perfis). |
+| `permissions` | `rules/execution/permissions.md` | Limites de execução e uso de ferramentas (todos os perfis). |
+| `git-team` | `rules/execution/git-team.md` | Rastreabilidade entre issues, commits e PRs e coordenação de integração em repositórios compartilhados (todos os perfis). |
+| `web` | `rules/frameworks/web.md` | Invariantes de interfaces web para sites e aplicações web. |
+| `api` | `rules/frameworks/api.md` | Contratos HTTP e serviços. |
+| `data` | `rules/frameworks/data.md` | Integridade, consultas e evolução segura de dados. |
+| `operability` | `rules/frameworks/operability.md` | Diagnóstico e recuperação de mudanças operacionais em serviços e releases. |
+| `typescript` | `rules/languages/typescript.md` | Regras condicionais para projetos TypeScript/JavaScript. |
+| `python` | `rules/languages/python.md` | Regras condicionais para projetos Python. |
+| `lgpd` | `rules/compliance/lgpd.md` | Diretrizes e conformidade com a LGPD (condicional ao tratamento real de dados pessoais). |
 
 ## Ciclo de melhoria
 

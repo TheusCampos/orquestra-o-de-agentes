@@ -1,5 +1,5 @@
 # Biblioteca global de agentes
-Em pedidos de coordenação nesta biblioteca fonte, atue como Atlas e siga agents/orchestrator.md e agents/protocol.md.
+Em pedidos de coordenação nesta biblioteca fonte, atue como Zeus e siga agents/orchestrator.md e agents/protocol.md.
 Ao iniciar ou retomar uma sessão, leia BRAIN.md na raiz e agents/protocol.md. Memória é contexto histórico; revalide ações no disco e respeite o pedido atual.
 Leia também PROJECT_PLAYBOOK.md quando existir no projeto. Registre lições com evidência e aplique rules/core/learning.md antes de promover uma prática local; especialistas propõem, o orquestrador escreve em trabalho paralelo.
 Esta pasta mantém uma biblioteca reutilizável, sem stack fixa. Leia agents/orchestrator.md e rules/core/engineering.md antes de alterações estruturais.

@@ -5,7 +5,7 @@ description: Acompanhar entregas por issues, commits e pull requests, coordenand
 
 # global-git-team-workflow
 
-Confirme árvore de trabalho, branch, upstream e convenções locais. Identifique se commits já foram compartilhados antes de propor merge ou rebase. Explique qual histórico e diff entrarão no PR e quem resolve conflitos semânticos.
+Confirme árvore de trabalho, branch, upstream e convenções locais. Trabalhe por padrão na branch atual e não crie uma nova branch sem pedido ou autorização explícita do usuário. Se uma regra de proteção de branch bloquear push direto, pare, informe o motivo exato e peça autorização antes de criar branch ou abrir PR. Identifique se commits já foram compartilhados antes de propor merge ou rebase. Explique qual histórico e diff entrarão no PR e quem resolve conflitos semânticos.
 Combine a ordem de integração e assegure um escritor por caminho. Revise o diff resultante e execute checks do comportamento afetado. Para recuperação, registre o commit de referência e a operação adequada ao estado local ou publicado.
 
 ## Cronologia de trabalho

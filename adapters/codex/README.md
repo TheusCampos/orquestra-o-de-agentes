@@ -13,4 +13,4 @@ Config nova usa [agents] enabled=true e max_concurrent_threads_per_session=3. Co
 Não substitui built-ins. Custom agents dependem da versão do cliente e da descoberta de configuração.
 Execute `scripts/doctor.ps1 -ProjectPath <projeto instalado>` a partir da biblioteca fonte e abra a nova sessão na raiz do projeto instalado. Essa raiz contém `AGENTS.md`, `.agent-library/profiles/active.json`, `.agents/skills` e `.codex/agents`.
 
-O agente principal recebe o papel de Atlas pelo `AGENTS.md`. `global-orchestrator` é a definição nativa disponível para seleção explícita quando o cliente a descobrir. No Codex CLI, `codex debug prompt-input` ajuda a verificar o carregamento das instruções da raiz. Confirme o agente nativo e a delegação em uma sessão que mostre os eventos dos subagentes.
+O agente principal recebe o papel de Zeus pelo `AGENTS.md`. `global-orchestrator` é a definição nativa disponível para seleção explícita quando o cliente a descobrir. No Codex CLI, `codex debug prompt-input` ajuda a verificar o carregamento das instruções da raiz. Confirme o agente nativo e a delegação em uma sessão que mostre os eventos dos subagentes.

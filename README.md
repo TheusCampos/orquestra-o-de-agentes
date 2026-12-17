@@ -77,7 +77,7 @@ O arquivo é durável, mas nenhuma ferramenta pode lembrar conteúdo que não fo
 Git Collaboration atende repositórios de equipe. Especialistas de Python e TypeScript/JavaScript atendem mudanças que dependem da linguagem, runtime ou tooling. Data cobre recuperação de banco e DevOps ganhou um fluxo de prontidão operacional. Veja [desenvolvimento em equipe e operação](docs/equipe-e-operacao.md).
 
 ## Melhorias da versão 0.6.0
-Foram adicionados `global-researcher` (Farol) e `global-maintainer` (Curador), presentes nos oito perfis.
+Foram adicionados `global-researcher` (Clio) e `global-maintainer` (Asclépio), presentes nos oito perfis.
 Seis skills novas cobrem pesquisa técnica, planejamento de manutenção, dependências, modernização de legado, observabilidade e acessibilidade.
 Novas configurações Codex usam pesquisa hospedada live com contexto alto. Pesquisa continua separada de rede para comandos, downloads, instalações e ações externas.
 

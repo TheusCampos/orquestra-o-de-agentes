@@ -1,41 +1,52 @@
 # Cérebro e memória persistente
-BRAIN.md é o ponto de recuperação de contexto de cada projeto. As seções curadas preservam objetivo, preferências, decisões e estado. O bloco automático mostra os últimos eventos.
+
+`BRAIN.md` é o ponto de recuperação de contexto de cada projeto. As seções curadas preservam objetivo, preferências, decisões e estado. O bloco automático mostra as decisões ativas, o último checkpoint e os últimos eventos.
+
 O histórico completo é persistido e sincronizado em três formatos integrados:
-- `memory/events.jsonl`: histórico linha a linha em streaming/append atômico.
+- `memory/events.jsonl`: histórico linha a linha em streaming/append atômico (fonte primária).
 - `memory/events.json`: histórico completo em array JSON estruturado, indentado e legível.
-- `memory/memory.sqlite`: banco de dados relacional SQLite com índices otimizados para consultas SQL de alta performance (`kind`, `actor`, `supersedes`).
+- `memory/memory.sqlite`: banco de dados relacional SQLite com índices otimizados para consultas SQL (`kind`, `actor`, `supersedes`).
 
 ## Uso
-Na fonte execute a CLI Python; no projeto instalado execute o módulo distribuído em `.agent-library/agentlib`. PowerShell permanece como compatibilidade legada.
+
+Na fonte da biblioteca, execute via módulo `agentlib` (ou `orquestrador` quando instalado via `uv tool`). Em um projeto instalado, use o launcher distribuído `.agent-library/run_agentlib.py`. Scripts PowerShell permanecem apenas como compatibilidade legada.
+
 ```powershell
+# Na biblioteca fonte
 python -m agentlib memory Read --project-path .
 python -m agentlib memory Record --project-path . --kind decision --actor orchestrator --content "Usar a stack existente." --confidence reported --evidence "Pedido do usuário"
 python -m agentlib memory Read --project-path . --search "stack"
 python -m agentlib memory Query --project-path . --query-sql "SELECT id, kind, actor, content FROM events ORDER BY timestampUtc DESC LIMIT 10"
 python -m agentlib memory Sync --project-path .
-```
-Para checkpoint, registre tarefa, evidência, pendência e próximo passo. Para correção, use -Kind correction -Supersedes ID-do-evento.
-Um ID repetido com conteúdo idêntico é idempotente; conteúdo diferente com mesmo ID é rejeitado.
-Record atualiza somente o bloco automático; texto curado externo é preservado. O bloco fixa decisões ativas e o último checkpoint além dos 20 eventos recentes. Read retorna também decisions e checkpoint independentemente de Search/Limit; eventos consultados continuam filtrados.
-Sincronização inicializa BRAIN.md apenas quando ausente. Memória não entra nos hashes de arquivos gerenciados, portanto mudanças nela não bloqueiam atualização da biblioteca.
+python -m agentlib memory Recover --project-path .
 
-## Integridade e concorrência
-Uma trava exclusiva serializa operações do script. Durante trabalho paralelo, somente o orquestrador registra.
-O journal é gravado em temporário no mesmo diretório, descarregado em disco e substituído atomicamente antes do resumo. BRAIN.md recebe o mesmo tratamento e mantém a versão anterior em memory/BRAIN.previous.md. Uma interrupção entre journal e resumo deixa eventos recuperáveis em Read; Init ou Record recompõe o bloco. A regravação do journal é linear no tamanho do histórico; para históricos muito grandes, medir antes de mudar o armazenamento.
-Read toma uma trava compartilhada quando o arquivo de lock existe; escritores têm trava exclusiva. Leitura concorrente com escrita falha explicitamente para permitir nova tentativa, sem combinar versões.
-Se o resumo estiver danificado, preserve uma cópia e execute `memory.ps1 -Action Recover -ProjectPath .`. A operação lê o backup, valida o journal e recompõe eventos atuais sem substituir o backup bom pelo arquivo danificado. Recupera a última versão salva do texto curado; edições manuais posteriores podem exigir recuperação manual. Sem backup válido ou com journal inválido, a operação falha preservando os dados.
-Registro parcial ou JSON inválido é rejeitado, sem ignorar silenciosamente evidência corrompida. Faça cópia antes de reparar manualmente.
-Para mudanças manuais do resumo, não edite simultaneamente com Record.
-Correção mantém original no histórico e indica Supersedes; no bloco recente o original é rotulado como substituído.
-Nas projeções, effectiveKind herda o tipo do evento original através da cadeia de correções: decisões e checkpoints corrigidos permanecem nas seções fixas. O journal preserva kind=correction; não grava campos derivados da consulta.
-Se BRAIN.md contém eventos mas o journal está ausente ou vazio, Read/Init/Record/Recover falham sem descartar o resumo. Restaurar o histórico exige uma cópia válida; não reconstruir fatos como confirmados a partir de texto sem evidência.
-O script não detecta todos os segredos: agentes devem excluir dados sensíveis antes de registrar.
-Trava reduz conflito entre processos que usam o script; não protege contra editores externos.
+# Em um projeto consumidor instalado
+python .agent-library/run_agentlib.py memory Read --project-path .
+```
+
+Para checkpoint, registre tarefa, evidência, pendência e próximo passo. Para correção, use `--kind correction --supersedes ID-do-evento`.
+Um ID repetido com conteúdo idêntico é idempotente; conteúdo diferente com mesmo ID é rejeitado.
+
+`Record` atualiza somente o bloco automático; texto curado externo é preservado. O bloco fixa decisões ativas e o último checkpoint além dos 20 eventos recentes. `Read` retorna também `decisions` e `checkpoint` independentemente de `--search`/`--limit`; os eventos consultados continuam filtrados.
+
+Sincronização inicializa `BRAIN.md` apenas quando ausente. A memória não entra nos hashes de arquivos gerenciados, portanto mudanças nela não bloqueiam atualizações da biblioteca.
+
+## Integridade, fallback e recuperação
+
+- Uma trava exclusiva serializa escritas. Durante trabalho paralelo, somente o orquestrador registra eventos na memória.
+- O journal é gravado em arquivo temporário no mesmo diretório, descarregado em disco e substituído atomicamente antes do resumo. `BRAIN.md` recebe o mesmo tratamento e mantém a versão anterior em `memory/BRAIN.previous.md`.
+- Se `events.jsonl` estiver ausente, a leitura realiza fallback automático para `events.json` e, em seguida, `memory.sqlite`.
+- Se o resumo `BRAIN.md` estiver danificado, preserve uma cópia e execute `python -m agentlib memory Recover --project-path .` (ou `python .agent-library/run_agentlib.py memory Recover --project-path .`, ou o legado `memory.ps1 -Action Recover`). A operação lê o backup, valida o histórico e recompõe os eventos atuais sem sobrescrever o backup bom.
+- O repositório inclui o drill automatizado de restauração SQLite (`.github/workflows/sqlite-restore.yml` e `tests/test_sqlite_restore.py`) para validar recuperação periódica.
+- Registro parcial ou JSON inválido é rejeitado explicitamente, sem ignorar evidência corrompida.
+- Correção mantém o evento original no histórico e indica `supersedes`; nas projeções, `effectiveKind` herda o tipo original pela cadeia de correções.
+- Se `BRAIN.md` contém eventos mas o histórico está ausente ou vazio, `Read`/`Init`/`Record`/`Recover` falham sem descartar o resumo.
+- O gravador não detecta todos os segredos: agentes devem omitir credenciais e dados sensíveis antes de registrar.
 
 ## Continuidade entre sessões
-AGENTS.md instrui leitura de BRAIN.md. O protocolo compartilhado exige recuperação e delta de memória.
-Especialistas recebem contexto necessário na delegação e devolvem alterações propostas ao orquestrador.
-Sem acesso aos arquivos ou se a ferramenta não carregar as instruções, não existe garantia de lembrança.
-Dados antigos continuam sujeitos a confirmação. Não deduza autorização de deploy ou acesso a serviço externo a partir de evento histórico.
 
-Busca retorna tambem correcoes dos eventos encontrados, mesmo se o texto novo nao contiver o termo pesquisado. effectiveState e supersededBy indicam substituicoes. Mantenha decisoes vigentes nas secoes curadas com seus IDs. Versione resumo/historico conforme pratica do projeto; exclua memory/.writer.lock do Git.
+- `AGENTS.md` e `GEMINI.md` instruem a leitura de `BRAIN.md` no início da sessão. O protocolo compartilhado exige recuperação e delta de memória.
+- Especialistas recebem o contexto necessário na delegação e devolvem deltas propostos ao orquestrador.
+- Sem acesso aos arquivos ou se o cliente não carregar as instruções, não existe garantia de lembrança automática.
+- Dados históricos continuam sujeitos a verificação no disco: não deduza autorização de deploy ou acesso a serviço externo a partir de evento passado.
+- Versione `BRAIN.md` e o histórico conforme a prática do projeto; exclua `memory/.writer.lock` do Git.
