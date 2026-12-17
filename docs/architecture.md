@@ -22,7 +22,7 @@ A biblioteca é empacotada via `pyproject.toml` como `orquestrador-de-agentes`, 
 
 ## Orquestração e runtimes (Codex e Gemini CLI)
 
-- O orquestrador é o comportamento do agente principal (`global-orchestrator`, persona **Atlas**) via `AGENTS.md` / `GEMINI.md`; não há daemon ou scheduler próprio.
+- O orquestrador é o comportamento do agente principal (`global-orchestrator`, persona **Zeus**) via `AGENTS.md` / `GEMINI.md`; não há daemon ou scheduler próprio.
 - Delegação paralela (limite configurado de até 3 especialistas por perfil e em `.codex/config.toml`) depende das ferramentas disponíveis na sessão. Sem esse suporte, os papéis são executados sequencialmente.
 - O sincronizador gera:
   - `.agent-library/`: fontes selecionadas, `run_agentlib.py`, `manifest.json` (hashes de integridade) e `registry/agent-identities.json` (`personaName` e `runtimeTargets`).

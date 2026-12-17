@@ -5,7 +5,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "orchestrator",
       "name": "global-orchestrator",
-      "personaName": "Atlas",
+      "personaName": "Zeus",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/orchestrator.md",
@@ -30,7 +30,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "ceo",
       "name": "global-ceo",
-      "personaName": "Helena",
+      "personaName": "Hera",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/ceo.md",
@@ -49,7 +49,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "product-manager",
       "name": "global-product-manager",
-      "personaName": "Íris",
+      "personaName": "Métis",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/product-manager.md",
@@ -68,7 +68,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "designer",
       "name": "global-designer",
-      "personaName": "Maia",
+      "personaName": "Afrodite",
       "model": "gpt-6.1-terra",
       "modelReasoningEffort": "high",
       "path": "agents/designer.md",
@@ -89,7 +89,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "architect",
       "name": "global-architect",
-      "personaName": "Dédalo",
+      "personaName": "Hefesto",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/architect.md",
@@ -112,7 +112,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "developer",
       "name": "global-developer",
-      "personaName": "Turing",
+      "personaName": "Prometeu",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/developer.md",
@@ -134,7 +134,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "frontend",
       "name": "global-frontend",
-      "personaName": "Pixel",
+      "personaName": "Apolo",
       "model": "gpt-6.1-terra",
       "modelReasoningEffort": "medium",
       "path": "agents/frontend.md",
@@ -159,7 +159,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "backend",
       "name": "global-backend",
-      "personaName": "Nexus",
+      "personaName": "Hades",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/backend.md",
@@ -182,7 +182,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "data",
       "name": "global-data",
-      "personaName": "Ada",
+      "personaName": "Mnemosine",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/data.md",
@@ -203,7 +203,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "reviewer",
       "name": "global-reviewer",
-      "personaName": "Crivo",
+      "personaName": "Argos",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/reviewer.md",
@@ -224,7 +224,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "qa",
       "name": "global-qa",
-      "personaName": "Vega",
+      "personaName": "Têmis",
       "model": "gpt-6-luna",
       "modelReasoningEffort": "medium",
       "path": "agents/qa.md",
@@ -245,7 +245,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "security",
       "name": "global-security",
-      "personaName": "Sentinela",
+      "personaName": "Cérbero",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/security.md",
@@ -266,7 +266,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "devops",
       "name": "global-devops",
-      "personaName": "Forge",
+      "personaName": "Éolo",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/devops.md",
@@ -290,7 +290,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "researcher",
       "name": "global-researcher",
-      "personaName": "Farol",
+      "personaName": "Clio",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "high",
       "path": "agents/researcher.md",
@@ -312,7 +312,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "maintainer",
       "name": "global-maintainer",
-      "personaName": "Curador",
+      "personaName": "Asclépio",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/maintainer.md",
@@ -334,7 +334,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "git-collaboration",
       "name": "global-git-collaboration",
-      "personaName": "Linus",
+      "personaName": "Hermes",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/git-collaboration.md",
@@ -351,7 +351,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "python-specialist",
       "name": "global-python-specialist",
-      "personaName": "Serpente",
+      "personaName": "Píton",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/python-specialist.md",
@@ -368,7 +368,7 @@ window.ORCHESTRATOR_DATA = {
     {
       "id": "typescript-specialist",
       "name": "global-typescript-specialist",
-      "personaName": "Índice",
+      "personaName": "Palamedes",
       "model": "gpt-6.2-sol",
       "modelReasoningEffort": "medium",
       "path": "agents/typescript-specialist.md",

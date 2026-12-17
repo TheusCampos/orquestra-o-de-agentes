@@ -9,12 +9,12 @@
 - Verificação da instalação em Windows, macOS e Linux.
 
 ### 0.7.0
-- Novos papéis para trabalho em equipe e stack: `git-collaboration` (Linus), `python-specialist` (Serpente) e `typescript-specialist` (Índice).
+- Novos papéis para trabalho em equipe e stack: `git-collaboration` (Hermes), `python-specialist` (Píton) e `typescript-specialist` (Palamedes).
 - Novas skills e regras: `global-git-team-workflow`, `global-python-engineering`, `global-typescript-engineering`, `global-database-recovery`, `global-operational-readiness`, regra `git-team` e workflow `operational-readiness.md`.
 - Introdução do perfil `office`, gate de CI (`.github/workflows/ci.yml`), Dependabot e drill automatizado de restauração SQLite (`.github/workflows/sqlite-restore.yml` e `tests/test_sqlite_restore.py`).
 
 ### 0.6.0
-- Adição de `global-researcher` (Farol) e `global-maintainer` (Curador) em todos os 8 perfis.
+- Adição de `global-researcher` (Clio) e `global-maintainer` (Asclépio) em todos os 8 perfis.
 - Seis novas skills cobrindo pesquisa técnica, planejamento de manutenção, dependências, modernização de legado, observabilidade e acessibilidade.
 - Configuração Codex atualizada com pesquisa hospedada `live` (`web_search = "live"`), separada de comandos e downloads não autorizados.
 

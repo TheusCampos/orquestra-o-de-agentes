@@ -6,7 +6,7 @@ Data da revisão: 16 de dezembro de 2026. Escopo: biblioteca `orquestra-o-de-age
 
 Este repositório é uma **biblioteca declarativa de orquestração**, não um serviço que deixa 18 agentes rodando em segundo plano. Os arquivos em `agents/` definem papéis, personas e contratos; os agentes só existem em uma sessão quando Codex ou Gemini CLI encontram os arquivos sincronizados e oferecem ferramentas de delegação.
 
-O papel principal é `global-orchestrator` (**Atlas**). Ele lê contexto e memória, escolhe um perfil, roteia o trabalho, reserva os caminhos de escrita, integra resultados e registra a continuidade. Para tarefas pequenas, ele próprio implementa. Para trabalho transversal, pode abrir até **três especialistas simultâneos**, se o runtime permitir; sem essa capacidade, executa os papéis em sequência.
+O papel principal é `global-orchestrator` (**Zeus**). Ele lê contexto e memória, escolhe um perfil, roteia o trabalho, reserva os caminhos de escrita, integra resultados e registra a continuidade. Para tarefas pequenas, ele próprio implementa. Para trabalho transversal, pode abrir até **três especialistas simultâneos**, se o runtime permitir; sem essa capacidade, executa os papéis em sequência.
 
 Abra o [mapa mental interativo](mapa-interativo.html) para explorar as conexões, filtrar por perfil e inspecionar cada papel. O [painel completo](dashboard.html) mostra prompts, skills, regras, perfis, workflows, memória e alterações locais. Ambos utilizam o emblema do painel em [assets/logo-orquestrador.png](assets/logo-orquestrador.png) (PNG 1:1 gerada via Nano Banana). Para renovar o snapshot após modificar a biblioteca, execute `python docs/mapa-orquestrador/build-dashboard-data.py`. Veja também [o mapa Mermaid](mapa-mental.md) e [os fluxos](fluxos.md).
 
@@ -15,7 +15,7 @@ Abra o [mapa mental interativo](mapa-interativo.html) para explorar as conexões
 | Camada | Estado observado | Significado |
 | --- | --- | --- |
 | Catálogo (`v0.8.0`) | `python -m agentlib validate` confirma **18 agentes, 43 skills, 12 regras, 8 perfis** (e 7 workflows). | A validação confere a composição completa da biblioteca. |
-| Orquestrador | Definido em `agents/orchestrator.md` (`global-orchestrator`, persona **Atlas**). | É uma instrução/papel; não é daemon nem scheduler próprio. |
+| Orquestrador | Definido em `agents/orchestrator.md` (`global-orchestrator`, persona **Zeus**). | É uma instrução/papel; não é daemon nem scheduler próprio. |
 | Especialistas | 17 especialistas em `agents/*.md` (7 `read-only`, 10 `workspace-write`, além do orquestrador). | Só viram agentes runtime após descoberta pelo cliente e delegação explícita. |
 | Paralelismo | Limite configurado de 3 especialistas por perfil e em `.codex/config.toml`. | É um teto, não a garantia de três agentes ativos. |
 | Tarefas ativas | Diretório `.work/tasks/` existe apenas quando há trabalho paralelo persistido. | Ownership exclusivo, ACK e contratos são gravados sob demanda via CLI. |
@@ -27,24 +27,24 @@ Importante: a presença de um arquivo em `agents/` ou de um registro JSON **não
 
 | Papel (`id`) | Persona | Permissão | Quando usar e responsabilidade |
 | --- | --- | --- | --- |
-| `orchestrator` | Atlas | `workspace-write` | Entrada de qualquer pedido; descoberta, contrato, roteamento, integração e memória. |
-| `ceo` | Helena | `read-only` | Estratégia, posicionamento e trade-offs de negócio entre equipes. |
-| `product-manager` | Íris | `read-only` | Produto novo ou requisitos amplos; converte objetivos em escopo, jornada e critérios. |
-| `researcher` | Farol | `read-only` | Versões, padrões e comparação de alternativas com fontes atuais. |
-| `designer` | Maia | `read-only` | Experiência, sistema visual, assets de imagem/3D e contrato de handoff. |
-| `architect` | Dédalo | `read-only` | Limites, decisões estruturais e contratos antes da implementação. |
-| `developer` | Turing | `workspace-write` | Funcionalidade geral, correção, automação, refatoração e plataformas mobile/desktop. |
-| `frontend` | Pixel | `workspace-write` | UI, componentes, acessibilidade, performance de renderização e verificação no navegador. |
-| `backend` | Nexus | `workspace-write` | APIs, autenticação/autorização, integrações, jobs, transações e domínio no servidor. |
-| `data` | Ada | `workspace-write` | Modelagem, migrações seguras, queries, concorrência e recuperação de banco. |
-| `maintainer` | Curador | `workspace-write` | Dependências, depreciações, dívida técnica e modernização incremental de legado. |
-| `git-collaboration` | Linus | `workspace-write` | Cronologia Git com issues, commits claros, branches, conflitos e PRs em equipe. |
-| `python-specialist` | Serpente | `workspace-write` | Empacotamento, compatibilidade, tipagem e runtime Python quando depende da linguagem. |
-| `typescript-specialist` | Índice | `workspace-write` | Tipos, contratos, módulos e build TypeScript/JavaScript quando depende da linguagem. |
-| `devops` | Forge | `workspace-write` | CI/CD, build, observabilidade, prontidão operacional, ambiente e release autorizada. |
-| `security` | Sentinela | `read-only` | Fronteiras de confiança, autenticação, permissões, entrada, segredos e dados sensíveis. |
-| `qa` | Vega | `workspace-write` | Critérios de aceitação em evidências reproduzíveis, regressão e fluxo integrado. |
-| `reviewer` | Crivo | `read-only` | Revisão independente pós-integração para apontar defeitos materiais com evidência. |
+| `orchestrator` | Zeus | `workspace-write` | Entrada de qualquer pedido; descoberta, contrato, roteamento, integração e memória. |
+| `ceo` | Hera | `read-only` | Estratégia, posicionamento e trade-offs de negócio entre equipes. |
+| `product-manager` | Métis | `read-only` | Produto novo ou requisitos amplos; converte objetivos em escopo, jornada e critérios. |
+| `researcher` | Clio | `read-only` | Versões, padrões e comparação de alternativas com fontes atuais. |
+| `designer` | Afrodite | `read-only` | Experiência, sistema visual, assets de imagem/3D e contrato de handoff. |
+| `architect` | Hefesto | `read-only` | Limites, decisões estruturais e contratos antes da implementação. |
+| `developer` | Prometeu | `workspace-write` | Funcionalidade geral, correção, automação, refatoração e plataformas mobile/desktop. |
+| `frontend` | Apolo | `workspace-write` | UI, componentes, acessibilidade, performance de renderização e verificação no navegador. |
+| `backend` | Hades | `workspace-write` | APIs, autenticação/autorização, integrações, jobs, transações e domínio no servidor. |
+| `data` | Mnemosine | `workspace-write` | Modelagem, migrações seguras, queries, concorrência e recuperação de banco. |
+| `maintainer` | Asclépio | `workspace-write` | Dependências, depreciações, dívida técnica e modernização incremental de legado. |
+| `git-collaboration` | Hermes | `workspace-write` | Cronologia Git com issues, commits claros, branches, conflitos e PRs em equipe. |
+| `python-specialist` | Píton | `workspace-write` | Empacotamento, compatibilidade, tipagem e runtime Python quando depende da linguagem. |
+| `typescript-specialist` | Palamedes | `workspace-write` | Tipos, contratos, módulos e build TypeScript/JavaScript quando depende da linguagem. |
+| `devops` | Éolo | `workspace-write` | CI/CD, build, observabilidade, prontidão operacional, ambiente e release autorizada. |
+| `security` | Cérbero | `read-only` | Fronteiras de confiança, autenticação, permissões, entrada, segredos e dados sensíveis. |
+| `qa` | Têmis | `workspace-write` | Critérios de aceitação em evidências reproduzíveis, regressão e fluxo integrado. |
+| `reviewer` | Argos | `read-only` | Revisão independente pós-integração para apontar defeitos materiais com evidência. |
 
 ## Como os 8 perfis selecionam agentes e skills
 

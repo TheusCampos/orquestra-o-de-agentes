@@ -4,34 +4,34 @@
 
 | Mudança observada | Papel primário | Apoios prováveis |
 | --- | --- | --- |
-| Estratégia e prioridades de produto | ceo (Helena) | product-manager, researcher |
-| Escopo amplo, jornada ou requisitos abertos | product-manager (Íris) | researcher, designer, architect |
-| Versões atuais, documentação ou alternativas | researcher (Farol) | architect, maintainer |
-| Identidade visual, layout, protótipo ou motion | designer (Maia) | frontend, qa |
-| Correção local, automação, mobile ou desktop | developer (Turing) | reviewer, qa, especialista de linguagem |
-| Tela, navegação, acessibilidade ou design system | frontend (Pixel) | designer, qa, reviewer |
-| Endpoint, domínio ou integração de servidor | backend (Nexus) | security, qa, data |
-| Esquema, migração, query ou recuperação de banco | data (Ada) | backend, devops, qa |
-| Limite de módulo ou mudança incompatível | architect (Dédalo) | backend/frontend/data, reviewer |
-| Dependências, legado ou dívida técnica | maintainer (Curador) | researcher, reviewer, qa |
-| Tipagem, empacotamento ou runtime Python | python-specialist (Serpente) | backend, developer, qa |
-| Tipos, módulos ou build TypeScript/JS | typescript-specialist (Índice) | frontend, backend, qa |
-| Issues, commits, branches, conflitos e PRs | git-collaboration (Linus) | orchestrator, reviewer |
-| Login, autorização ou dados sensíveis | security (Sentinela) | backend, reviewer, qa |
-| Pipeline, observabilidade, ambiente ou release | devops (Forge) | data, developer, qa |
-| Validação integrada e regressão | qa (Vega) | reviewer |
+| Estratégia e prioridades de produto | ceo (Hera) | product-manager, researcher |
+| Escopo amplo, jornada ou requisitos abertos | product-manager (Métis) | researcher, designer, architect |
+| Versões atuais, documentação ou alternativas | researcher (Clio) | architect, maintainer |
+| Identidade visual, layout, protótipo ou motion | designer (Afrodite) | frontend, qa |
+| Correção local, automação, mobile ou desktop | developer (Prometeu) | reviewer, qa, especialista de linguagem |
+| Tela, navegação, acessibilidade ou design system | frontend (Apolo) | designer, qa, reviewer |
+| Endpoint, domínio ou integração de servidor | backend (Hades) | security, qa, data |
+| Esquema, migração, query ou recuperação de banco | data (Mnemosine) | backend, devops, qa |
+| Limite de módulo ou mudança incompatível | architect (Hefesto) | backend/frontend/data, reviewer |
+| Dependências, legado ou dívida técnica | maintainer (Asclépio) | researcher, reviewer, qa |
+| Tipagem, empacotamento ou runtime Python | python-specialist (Píton) | backend, developer, qa |
+| Tipos, módulos ou build TypeScript/JS | typescript-specialist (Palamedes) | frontend, backend, qa |
+| Issues, commits, branches, conflitos e PRs | git-collaboration (Hermes) | orchestrator, reviewer |
+| Login, autorização ou dados sensíveis | security (Cérbero) | backend, reviewer, qa |
+| Pipeline, observabilidade, ambiente ou release | devops (Éolo) | data, developer, qa |
+| Validação integrada e regressão | qa (Têmis) | reviewer |
 
-O orquestrador (`Atlas`) deve usar essa tabela como orientação, não como checklist fixo: só delega quando o ganho de especialização ou de paralelismo justifica a coordenação extra.
+O orquestrador (`Zeus`) deve usar essa tabela como orientação, não como checklist fixo: só delega quando o ganho de especialização ou de paralelismo justifica a coordenação extra.
 
 ## Exemplo: feature full-stack
 
 ```mermaid
 sequenceDiagram
-    participant O as Orquestrador (Atlas)
-    participant A as Arquitetura (Dédalo)
-    participant B as Backend (Nexus)
-    participant F as Frontend (Pixel)
-    participant Q as QA (Vega)
+    participant O as Orquestrador (Zeus)
+    participant A as Arquitetura (Hefesto)
+    participant B as Backend (Hades)
+    participant F as Frontend (Apolo)
+    participant Q as QA (Têmis)
     participant M as Memória
 
     O->>O: Recupera contexto e define critérios

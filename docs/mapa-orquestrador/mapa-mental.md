@@ -20,7 +20,7 @@ mindmap
         orquestrador install
         sync e validate
         tasks e memory
-    Orquestrador Atlas
+    Orquestrador Zeus
       entrada de todo pedido
       lê contexto e memória
       define contrato de entrega
@@ -29,26 +29,26 @@ mindmap
       único escritor de memória no paralelo
     Especialistas 17
       Estratégia e Produto
-        Helena CEO
-        Íris Product Manager
-        Farol Researcher
-        Maia Designer
+        Hera CEO
+        Métis Product Manager
+        Clio Researcher
+        Afrodite Designer
       Arquitetura e Engenharia
-        Dédalo Architect
-        Turing Developer
-        Pixel Frontend
-        Nexus Backend
+        Hefesto Architect
+        Prometeu Developer
+        Apolo Frontend
+        Hades Backend
       Dados, Stack e Manutenção
-        Ada Data
-        Curador Maintainer
-        Serpente Python
-        Índice TypeScript
+        Mnemosine Data
+        Asclépio Maintainer
+        Píton Python
+        Palamedes TypeScript
       Qualidade, Segurança, Git e Operação
-        Vega QA
-        Crivo Reviewer
-        Sentinela Security
-        Linus Git Collaboration
-        Forge DevOps
+        Têmis QA
+        Argos Reviewer
+        Cérbero Security
+        Hermes Git Collaboration
+        Éolo DevOps
     Execução real
       depende do runtime
         Codex TOML ou Gemini Markdown
@@ -86,7 +86,7 @@ mindmap
 
 ```mermaid
 flowchart TD
-    U[Pedido do usuário] --> O[global-orchestrator / Atlas]
+    U[Pedido do usuário] --> O[global-orchestrator / Zeus]
     O --> C[Recupera contexto\nAGENTS/GEMINI + BRAIN + PROJECT_PLAYBOOK]
     C --> R[Define critérios e roteia\nperfil, papéis e skills]
     R --> D{Há delegação\nno runtime?}

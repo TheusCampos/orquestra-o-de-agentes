@@ -4,24 +4,24 @@ A biblioteca instala as 43 skills de `registry/skills.json` conforme o perfil se
 
 | Papel (Persona) | Responsabilidade | Skills da biblioteca / extras típicas |
 | --- | --- | --- |
-| Orquestrador (`Atlas`) | Entrada, contrato, delegação, integração e memória | `global-persistent-memory`, `global-requirements`, `global-project-discovery`, `global-task-planning`, `global-library-maintenance`, `global-technical-research`; `full-output-enforcement` do ambiente. |
-| CEO (`Helena`) | Estratégia, opções e prioridades | `global-requirements`, `global-task-planning`, `global-persistent-memory`. |
-| Product Manager (`Íris`) | Jornada, escopo e aceitação | `global-requirements`, `global-project-discovery`, `global-task-planning`; `prototype` por invocação explícita. |
-| Researcher (`Farol`) | Evidência técnica atual e comparação de alternativas | `global-technical-research`, `global-project-discovery`, `global-requirements`; `research` quando disponível. |
-| Designer (`Maia`) | Identidade, experiência, protótipo, imagem/3D e motion planejado | `global-web-interface`, `global-image-generation`, `global-3d-elements`, `global-requirements`, `global-testing`; `brandkit`, `design-taste-frontend`, `imagegen-frontend-*`, `apple-design`, `improve-animations`. |
-| Architect (`Dédalo`) | Decisões técnicas e fronteiras | `global-architecture`, `global-requirements`, `global-api-contracts`, `global-technical-research`; `pick-ui-library` apenas quando invocada. |
-| Developer (`Turing`) | Implementação geral e plataformas | `global-feature-delivery`, `global-debugging`, `global-testing`; `write-swift`, `animate-expo`, `ask-sonner`, `mobile-native`, `full-output-enforcement`. |
-| Frontend (`Pixel`) | Implementação e verificação de UI | `global-web-interface`, `global-image-generation`, `global-3d-elements`, `global-performance`, `global-testing`; `image-to-code`, `animate`, `animation-performance`, `mobile-native`, `break-ui`. |
-| Backend (`Nexus`) | Serviços, domínio e contratos de API | `global-api-contracts`, `global-security-assessment`, `global-performance`, `global-testing`; `full-output-enforcement` quando necessário. |
-| Data (`Ada`) | Modelagem, migrações, queries e recuperação | `global-data-migrations`, `global-query-optimization`, `global-database-recovery`; `full-output-enforcement`. |
-| Maintainer (`Curador`) | Dependências, legado e manutenção incremental | `global-maintenance-planning`, `global-dependency-maintenance`, `global-legacy-modernization`, `global-testing`; `code-review`, `diagnosing-bugs`, `request-refactor-plan`. |
-| Git Collaboration (`Linus`) | Issues, commits, branches, conflitos e PRs | `global-git-team-workflow`. |
-| Python Specialist (`Serpente`) | Empacotamento, compatibilidade, tipagem e runtime Python | `global-python-engineering`. |
-| TypeScript Specialist (`Índice`) | Tipos, contratos, módulos e build TS/JS | `global-typescript-engineering`. |
-| DevOps (`Forge`) | CI/CD, build, observabilidade, prontidão operacional e release | `global-release-preparation`, `global-incident-triage`, `global-technical-research`, `global-observability`, `global-operational-readiness`. |
-| Security (`Sentinela`) | Fronteiras de confiança, autenticação e dados sensíveis | `global-security-assessment`, `global-code-review`, `global-technical-research`. |
-| QA (`Vega`) | Testes integrados, regressão e evidência | `global-testing`, `global-debugging`; `break-ui`, `review-animations`, `mobile-native`. |
-| Reviewer (`Crivo`) | Revisão independente pós-integração | `global-code-review`, `global-testing`; `break-ui`, `review-animations`, `write-swift`. |
+| Orquestrador (`Zeus`) | Entrada, contrato, delegação, integração e memória | `global-persistent-memory`, `global-requirements`, `global-project-discovery`, `global-task-planning`, `global-library-maintenance`, `global-technical-research`; `full-output-enforcement` do ambiente. |
+| CEO (`Hera`) | Estratégia, opções e prioridades | `global-requirements`, `global-task-planning`, `global-persistent-memory`. |
+| Product Manager (`Métis`) | Jornada, escopo e aceitação | `global-requirements`, `global-project-discovery`, `global-task-planning`; `prototype` por invocação explícita. |
+| Researcher (`Clio`) | Evidência técnica atual e comparação de alternativas | `global-technical-research`, `global-project-discovery`, `global-requirements`; `research` quando disponível. |
+| Designer (`Afrodite`) | Identidade, experiência, protótipo, imagem/3D e motion planejado | `global-web-interface`, `global-image-generation`, `global-3d-elements`, `global-requirements`, `global-testing`; `brandkit`, `design-taste-frontend`, `imagegen-frontend-*`, `apple-design`, `improve-animations`. |
+| Architect (`Hefesto`) | Decisões técnicas e fronteiras | `global-architecture`, `global-requirements`, `global-api-contracts`, `global-technical-research`; `pick-ui-library` apenas quando invocada. |
+| Developer (`Prometeu`) | Implementação geral e plataformas | `global-feature-delivery`, `global-debugging`, `global-testing`; `write-swift`, `animate-expo`, `ask-sonner`, `mobile-native`, `full-output-enforcement`. |
+| Frontend (`Apolo`) | Implementação e verificação de UI | `global-web-interface`, `global-image-generation`, `global-3d-elements`, `global-performance`, `global-testing`; `image-to-code`, `animate`, `animation-performance`, `mobile-native`, `break-ui`. |
+| Backend (`Hades`) | Serviços, domínio e contratos de API | `global-api-contracts`, `global-security-assessment`, `global-performance`, `global-testing`; `full-output-enforcement` quando necessário. |
+| Data (`Mnemosine`) | Modelagem, migrações, queries e recuperação | `global-data-migrations`, `global-query-optimization`, `global-database-recovery`; `full-output-enforcement`. |
+| Maintainer (`Asclépio`) | Dependências, legado e manutenção incremental | `global-maintenance-planning`, `global-dependency-maintenance`, `global-legacy-modernization`, `global-testing`; `code-review`, `diagnosing-bugs`, `request-refactor-plan`. |
+| Git Collaboration (`Hermes`) | Issues, commits, branches, conflitos e PRs | `global-git-team-workflow`. |
+| Python Specialist (`Píton`) | Empacotamento, compatibilidade, tipagem e runtime Python | `global-python-engineering`. |
+| TypeScript Specialist (`Palamedes`) | Tipos, contratos, módulos e build TS/JS | `global-typescript-engineering`. |
+| DevOps (`Éolo`) | CI/CD, build, observabilidade, prontidão operacional e release | `global-release-preparation`, `global-incident-triage`, `global-technical-research`, `global-observability`, `global-operational-readiness`. |
+| Security (`Cérbero`) | Fronteiras de confiança, autenticação e dados sensíveis | `global-security-assessment`, `global-code-review`, `global-technical-research`. |
+| QA (`Têmis`) | Testes integrados, regressão e evidência | `global-testing`, `global-debugging`; `break-ui`, `review-animations`, `mobile-native`. |
+| Reviewer (`Argos`) | Revisão independente pós-integração | `global-code-review`, `global-testing`; `break-ui`, `review-animations`, `write-swift`. |
 
 O mapa JSON contém a atribuição completa por nome. Algumas skills aparecem em mais de um papel porque concepção, implementação e revisão são trabalhos diferentes. `design-taste-frontend-v1` e `design-taste-frontend-v2-experimental` ficam somente para compatibilidade explicitamente solicitada. `pick-ui-library` e `prototype` requerem invocação explícita. Skills pessoais não são copiadas por `sync`; um projeto em outra máquina precisa instalá-las separadamente.
 
